@@ -1,12 +1,12 @@
-Overview
+[Overview](/Overview.md)
 
-Getting started
+[Getting started](/Getting-started.md)
 
 Why CMS-KIT-SANITY
 
 Boilerplate
 
-Content Blocks
+[Content Blocks](/content-blocks.md)
 
 Creating Components
 
