@@ -35,13 +35,19 @@ All services offer free plans sufficient for the initial setup.
 
 Open the [CMS-KIT-Sanity](https://github.com/focusreactive/cms-kit-sanity) public template on GitHub. Create your own repository based on this template using the "Use this template" dropdown in the toolbar. Select "Create a new repository."
 
+*Use this template dropdown (Image 1)*
+
 ![Use this template dropdown](img/init_system_template_dropdown.png)
 
 You will be directed to a page where you can specify the details for creating the repository. Enter the name and the organization/owner of the repository. Choose whether you want this project to be public or private. Typically, you only need to include the default branch.
 
+*Creating repository page (Image 2)*
+
 ![Creating repository page](img/init_system_create_repo.png)
 
 Once this step is complete, a new repository will be created. Additionally, an initial GitHub action will be triggered automatically. You will see a yellow dot next to the "Initial commit" label.
+
+*New repository (Image 3)*
 
 ![New repository](img/init_system_new_repo.png)
 
@@ -65,6 +71,8 @@ Navigate to the project folder with `cd your_project_name` and install the depen
 ### 3. Rollout the System
 
 Run `pnpm run rollout` in your terminal to start the CLI tool, which will guide you through the system initialization process. Follow the instructions and answer the questions carefully. The rollout process includes several steps, beginning with entering your credentials to populate the `.env` file in your project root.
+
+*Rollout CLI (Image 4)*
 
 ![Rollout CLI](img/init_system_rollout_cli.png)
 
@@ -90,6 +98,8 @@ Additionally, you will have a configured local development environment. When the
 
 Open and inspect the project settings in your Sanity account.
 
+*Sanity project settings (Image 5)*
+
 ![Sanity project settings](img/init_system_sanity_settings.png)
 
 Add an additional CORS origin: `http://localhost:3000`, and allow credentials.
@@ -97,6 +107,8 @@ Add an additional CORS origin: `http://localhost:3000`, and allow credentials.
 #### Vercel Project Settings
 
 Open and inspect the created project on Vercel.
+
+*Vercel project settings (Image 6)*
 
 ![Vercel project settings](img/init_system_vercel_settings.png)
 
@@ -110,9 +122,13 @@ As you open it, you will see available content types in the first column. "Landi
 
 Select "landing" in the first column. You will see an initial list of pre-created pages. Select any page, and its content will appear on the right side of the editor. Feel free to edit any value. For example, open the page titled "CMS-KIT-SANITY" (the home page). Locate the "title" field with the value "CMS-KIT-SANITY" and change it to something personal.
 
+*Editing document (Image 7)*
+
 ![Editing document](img/init_system_landing_document.png)
 
 Open the "used on one page" dropdown and select an item from the list. You will be redirected to the Presentation tool, where you can live preview the editing page and visually select elements to edit them.
+
+*Live Preview (Image 8)*
 
 ![Live Preview](img/init_system_presentation_tool.png)
 
@@ -122,5 +138,7 @@ Here, you can preview your page changes immediately as you edit content in the r
 
 Go back to the structure tool and select your home page again. The editor allows you to group document fields by tags to simplify access to different types of fields. You should see tags like `All fields`, `Content`, and `SEO`.
 Select the `Content` tag. You will see a "content" field with an array of content blocks. Click the "Add Template..." button under it. This will open the template selector panel on the right.
+
+*Template Selector (Image 9)*
 
 ![Template Selector](img/init_system_template_selector.png)
