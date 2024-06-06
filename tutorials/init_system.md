@@ -1,4 +1,3 @@
-
 # Setting Up the System with CMS-KIT
 
 Welcome to the first tutorial! In this guide, you will learn how to set up the initial system.
@@ -35,19 +34,19 @@ All services offer free plans sufficient for the initial setup.
 
 Open the [CMS-KIT-Sanity](https://github.com/focusreactive/cms-kit-sanity) public template on GitHub. Create your own repository based on this template using the "Use this template" dropdown in the toolbar. Select "Create a new repository."
 
-*Use this template dropdown (Image 1)*
+_Use this template dropdown (Image 1)_
 
 ![Use this template dropdown](img/init_system_template_dropdown.png)
 
 You will be directed to a page where you can specify the details for creating the repository. Enter the name and the organization/owner of the repository. Choose whether you want this project to be public or private. Typically, you only need to include the default branch.
 
-*Creating repository page (Image 2)*
+_Creating repository page (Image 2)_
 
 ![Creating repository page](img/init_system_create_repo.png)
 
 Once this step is complete, a new repository will be created. Additionally, an initial GitHub action will be triggered automatically. You will see a yellow dot next to the "Initial commit" label.
 
-*New repository (Image 3)*
+_New repository (Image 3)_
 
 ![New repository](img/init_system_new_repo.png)
 
@@ -72,7 +71,7 @@ Navigate to the project folder with `cd your_project_name` and install the depen
 
 Run `pnpm run rollout` in your terminal to start the CLI tool, which will guide you through the system initialization process. Follow the instructions and answer the questions carefully. The rollout process includes several steps, beginning with entering your credentials to populate the `.env` file in your project root.
 
-*Rollout CLI (Image 4)*
+_Rollout CLI (Image 4)_
 
 ![Rollout CLI](img/init_system_rollout_cli.png)
 
@@ -98,7 +97,7 @@ Additionally, you will have a configured local development environment. When the
 
 Open and inspect the project settings in your Sanity account.
 
-*Sanity project settings (Image 5)*
+_Sanity project settings (Image 5)_
 
 ![Sanity project settings](img/init_system_sanity_settings.png)
 
@@ -108,7 +107,7 @@ Add an additional CORS origin: `http://localhost:3000`, and allow credentials.
 
 Open and inspect the created project on Vercel.
 
-*Vercel project settings (Image 6)*
+_Vercel project settings (Image 6)_
 
 ![Vercel project settings](img/init_system_vercel_settings.png)
 
@@ -122,29 +121,36 @@ As you open it, you will see available content types in the first column. "Landi
 
 Select "landing" in the first column. You will see an initial list of pre-created pages. Select any page, and its content will appear on the right side of the editor. Feel free to edit any value. For example, open the page titled "CMS-KIT-SANITY" (the home page). Locate the "title" field with the value "CMS-KIT-SANITY" and change it to something personal.
 
-*Editing document (Image 7)*
+_Editing document (Image 7)_
 
 ![Editing document](img/init_system_landing_document.png)
 
 Open the "used on one page" dropdown and select an item from the list. You will be redirected to the Presentation tool, where you can live preview the editing page and visually select elements to edit them.
 
-*Live Preview (Image 8)*
+_Live Preview (Image 8)_
 
 ![Live Preview](img/init_system_presentation_tool.png)
 
 Here, you can preview your page changes immediately as you edit content in the right-hand form. Note the blue bar that appears around the content when your mouse hovers over it. Click on it when you see the blue bar, and the content editor will open and scroll to the field containing that exact content. Editing is simple and intuitive, even with nested arrays and objects.
 
-*Visual Editing (Image 9)*
+_Visual Editing (Image 9)_
 
 ![Visual Editing](img/init_system_visual_editing.gif)
 
+### 6. Adding Content Blocks with Visual Blocks Selector
 
-### Adding Content Blocks with Visual Blocks Selector
-
-Go back to the structure tool and select your home page again. The editor allows you to group document fields by tags to simplify access to different types of fields. You should see tags like `All fields`, `Content`, and `SEO`.
+Go back to the structure tool and select the page with title "Demo Page". The editor allows you to group document fields by tags to simplify access to different types of fields. You should see tags like `All fields`, `Content`, and `SEO`.
 Select the `Content` tag. You will see a "content" field with an array of content blocks. Click the "Add Template..." button under it. This will open the template selector panel on the right.
 
-*Template Selector (Image 10)*
+_Template Selector (Image 10)_
 
 ![Template Selector](img/init_system_template_selector.png)
+
+On this right hand panel you can browse all available content blocks and their variations, that you can insert into the `content` field. This way you can assemble the page from these blocks like a lego. As you insert the block, it will appear on a page with its initial content represented on the image. After that you can open it in the list and edit all fields as you need.
+Find the block with "Feature With Image on the right" title and insert it by pressing big green "Append to content field" button under the block image. As you see it in the bottom of the list, click on it and edit some values. Set the "Custom Title" field to "My new block" - this change will affect only the title of that block in Sanity Studio. Switch to the Presentation tool to preview changes visually.
+Scroll to that block in visual panel and hove mouse above the image at the right side. As the image will be outlined with a blue rectangle click on it. You will see this image opened in the content editor form. Swap this image with another one.
+
+![Change the image](img/init_system_change_image.png)
+
+For that click on a button with three dots at the top right conner and select "media" to open a media browser. Select another image.
 
