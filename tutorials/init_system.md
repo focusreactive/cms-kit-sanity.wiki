@@ -1,44 +1,51 @@
-# Init the system with CMS-KIT
 
-This is the first tutorial and it will pass you through the process of initial system setup.
+# Setting Up the System with CMS-KIT
 
-### Result after passing:
+Welcome to the first tutorial! In this guide, you will learn how to set up the initial system.
 
-As a result you will have a ready for production system assembled from your own parts freshly created on the following services:
+### Expected Outcome
 
-- Github repository with the project code
-- Sanity project for hosting your content
-- Vercel project for hosting your app and Sanity Studio
+By the end of this tutorial, you will have a production-ready system, assembled from the following components:
 
-All projects and accounts belong to you since that moment
+- A GitHub repository containing your project code
+- A Sanity project for content hosting
+- A Vercel project for deploying your app and Sanity Studio
 
-### Time to complete
+From this point forward, you will have complete ownership of all projects and accounts.
 
-5 minutes
+### Estimated Time to Complete
 
-### prerequisites
+Approximately 5 minutes
 
-You need to login/register [Github](https://github.com/), [Vercel](https://vercel.com/), and [Sanity](https://www.sanity.io/) accounts. Basic web dev knowledge and environment is required. Note that free plans on all services are available and they're enough for launching the system initially.
-You need NodeJS at least v20.0 to work with this project.
-[PNPM](https://pnpm.io/) package manager is used and tested for this project, but you can go with your own one if prefer. Follow your package manager documentation in case of issues.
+### Prerequisites
 
-## Steps to do
+Before starting, ensure you have the following:
 
-### 1 Create own repo on Github
+- Registered and logged in to your [GitHub](https://github.com/), [Vercel](https://vercel.com/), and [Sanity](https://www.sanity.io/) accounts.
+- Basic knowledge of web development and a suitable development environment.
 
-Open [CMS-KIT-Sanity](https://github.com/focusreactive/cms-kit-sanity) public template on Github. Create own repository based on this template with the "Use this template" dropdown on a toolbar. Select "Create a new repository".
+All services offer free plans sufficient for the initial setup.
+
+- **Node.js**: Version 20.0 or higher is required.
+- **PNPM**: This tutorial uses the [PNPM](https://pnpm.io/) package manager, but you can use your preferred package manager if desired. Refer to your package manager's documentation if you encounter any issues.
+
+## Steps to Follow
+
+### 1. Create Your Own Repository on GitHub
+
+Open the [CMS-KIT-Sanity](https://github.com/focusreactive/cms-kit-sanity) public template on GitHub. Create your own repository based on this template using the "Use this template" dropdown in the toolbar. Select "Create a new repository."
 
 ![Use this template dropdown](img/init_system_template_dropdown.png)
 
-You will see the page where you can specify details about creating repository. Specify the name and the organization/owner of creating repo. Select do you want to be this project public or prefer to keep it private. Typically you don't need to include other branches rather than the default one.
+You will be directed to a page where you can specify the details for creating the repository. Enter the name and the organization/owner of the repository. Choose whether you want this project to be public or private. Typically, you only need to include the default branch.
 
-![creating repo page](img/init_system_create_repo.png)
+![Creating repository page](img/init_system_create_repo.png)
 
-As you complete this step the new repo will be created. Also as the repo is created the initial Github action will trigger automatically. You can see a yellow dot near the "Initial commit" label.
+Once this step is complete, a new repository will be created. Additionally, an initial GitHub action will be triggered automatically. You will see a yellow dot next to the "Initial commit" label.
 
-![new fresh repo](img/init_system_new_repo.png)
+![New repository](img/init_system_new_repo.png)
 
-This Github action collects the initial repo credentials and put them into `.env.initial` file in the project's root. This file contains environment variables specifying repository details, that we will need on the next step.
+This GitHub action collects the initial repository credentials and places them into a `.env.initial` file in the project's root. This file contains environment variables specifying repository details that we will need in the next step.
 
 ```env
 REPO_ID=810343920
@@ -47,68 +54,73 @@ MAX_NUMBER_OF_PROJECTS=7
 REPO_PROD_BRANCH=main
 ```
 
-Open "Actions" menu in toolbar of your repository. And wait some seconds till both steps finished (green checkboxes indicates that step is completed).
-When it's done, you're ready to clone this project to your machine and start rolling out the system.
+Open the "Actions" menu in the toolbar of your repository. Wait a few seconds until both steps are finished (green checkboxes indicate that the step is completed).
+Once done, you are ready to clone this project to your machine and start the rollout process.
 
-### 2 Clone the project to your local dev
+### 2. Clone the Project to Your Local Development Environment
 
-Get the repo remote URL from the "< > Code" dropdown and `git clone` the project locally (or do it your preferable way).
-Enter the project folder `cd your_project_name` and launch `pnpm i` in the project root to install dependencies.
+Retrieve the repository remote URL from the "< > Code" dropdown and `git clone` the project locally (or use your preferred method).
+Navigate to the project folder with `cd your_project_name` and install the dependencies by running `pnpm i` in the project root.
 
-### 3 Rollout the system
+### 3. Rollout the System
 
-Type `pnpm run rollout` in your terminal to start CLI tool that will pass you through the process of system initialization. Read questions and follow instructions carefully. Rollout process contains a list of steps starting from where you have to input your credentials to fill the `.env` file in your project root.
+Run `pnpm run rollout` in your terminal to start the CLI tool, which will guide you through the system initialization process. Follow the instructions and answer the questions carefully. The rollout process includes several steps, beginning with entering your credentials to populate the `.env` file in your project root.
 
 ![Rollout CLI](img/init_system_rollout_cli.png)
 
-It will ask you to create auth tokens for Vercel and Sanity. See details in instructions in your terminal. If you have to break the process and start again, the tool will see tokens in your `.env` file and offer you to use existing values it or input new ones.
-As all variables in the `.env` file are specified the CLI tool will send requests to create new projects behalf you in Vercel and Sanity. After projects are created it will specify and setup:
+The tool will prompt you to create authentication tokens for Vercel and Sanity. Refer to the terminal instructions for details. If you need to restart the process, the tool will detect existing tokens in your `.env` file and offer to use them or allow you to input new ones.
 
-- env variables in Vercel project
-- connects Vercel project with your Github repo to rebuild the hosted project on commits to main branch
-- setup web hook in Sanity to trigger rebuild on Vercel project on public content changes
-- add Vercel deploy URL to Sanity CORS settings
-- creates preview token in Sanity project
-- uploads initial content matching the project's content model to production dataset on Sanity
-- other minor settings
-- the last step - it starts a deploy on your Vercel project so in a few minutes you will be able to open the initial pages of your website and enter Sanity studio.
+Once all variables in the `.env` file are specified, the CLI tool will send requests to create new projects on your behalf in Vercel and Sanity. After the projects are created, it will configure and set up:
 
-Also as a result you have a configured local dev mode on your machine. When Sanity project is created you will receive a email with invitation to your project.
+- Environment variables in the Vercel project
+- Connect the Vercel project with your GitHub repository to rebuild the hosted project on commits to the main branch
+- Set up a webhook in Sanity to trigger rebuilds on Vercel when public content changes
+- Add the Vercel deploy URL to Sanity CORS settings
+- Create a preview token in the Sanity project
+- Upload initial content matching the project's content model to the production dataset on Sanity
+- Other minor settings
 
-Open & inspect project settings in your Sanity account.
+The final step initiates a deploy on your Vercel project, so within a few minutes, you will be able to access the initial pages of your website and enter the Sanity studio.
+
+Additionally, you will have a configured local development environment. When the Sanity project is created, you will receive an email invitation to your project.
+
+### Open and Inspect Project Settings
+
+#### Sanity Project Settings
+
+Open and inspect the project settings in your Sanity account.
 
 ![Sanity project settings](img/init_system_sanity_settings.png)
 
-Add one more CORS origin http://localhost:3000, allow credentials.
+Add an additional CORS origin: `http://localhost:3000`, and allow credentials.
 
-Open & inspect created project on Vercel
+#### Vercel Project Settings
+
+Open and inspect the created project on Vercel.
 
 ![Vercel project settings](img/init_system_vercel_settings.png)
 
-When the first deploy is done, you will be able to press "Visit" button and open your website in the new tab.
+Once the initial deploy is complete, click the "Visit" button to open your website in a new tab.
 
-Your Sanity studio is deployed under `/admin` route of your website URL, e.g. `https://oleg-kit-demo3.vercel.app/admin` in my case. Open your sanity studio. You will be asked to login. Use the same account as you logged into Sanity project settings.
+Your Sanity studio will be deployed under the `/admin` route of your website URL, e.g., `https://oleg-kit-demo3.vercel.app/admin` in this example. Open your Sanity studio and log in using the same account credentials as used for Sanity project settings.
 
-![Sanity Studio](img/init_system_sanity_studio.png)
+As you open it, you will see available content types in the first column. "Landing" and "Author" might be the first document types you want to inspect. They contain some pre-defined documents to help you start working comfortably with the project.
 
-As you open it, you will see available content types in the first column. "Landing" and "Author" is might be the first document types you would like to inspect. They contain some pre-defined documents for you to start working more comfortable with the project.
+### Working with Content in Sanity Studio
 
-### Play with a content in Sanity studio
-
-Select "landing" in the first column. You will see the initial list of pre-created pages. Select any page - you will the the page content at the right side in the editor. Fill free to edit any value. For example open the page with a title "CMS-KIT-SANITY" - this is a home page. Find the "title" field with the "CMS-KIT-SANITY" value. Change it to something personal.
+Select "landing" in the first column. You will see an initial list of pre-created pages. Select any page, and its content will appear on the right side of the editor. Feel free to edit any value. For example, open the page titled "CMS-KIT-SANITY" (the home page). Locate the "title" field with the value "CMS-KIT-SANITY" and change it to something personal.
 
 ![Editing document](img/init_system_landing_document.png)
 
-Open "used on one page" dropdown and select the item in the list. You will be redirected to Presentation tool where you can live preview the editing page and visually select elements to edit them.
+Open the "used on one page" dropdown and select an item from the list. You will be redirected to the Presentation tool, where you can live preview the editing page and visually select elements to edit them.
 
 ![Live Preview](img/init_system_presentation_tool.png)
 
-Here you can preview your page changes immediately as you edit content in the right hand form.
-Note a blue bar appearing around a content when your mouse hovers on it. Click on it when you see a blue bar - the content editor will open and scroll the field containing that exact content. Easy-peasy - now you can edit it and see the results. It works perfect even with nested arrays and objects.
+Here, you can preview your page changes immediately as you edit content in the right-hand form. Note the blue bar that appears around the content when your mouse hovers over it. Click on it when you see the blue bar, and the content editor will open and scroll to the field containing that exact content. Editing is simple and intuitive, even with nested arrays and objects.
 
-![Visual Editing](img/init_system_visual_editing.gif)
+### Using the Structure Tool and Visual Editor
 
-Go back to the structure tool and select your home page again. Editor allow to group your document fields by tags to simplify access to different kind of fields. You should see `All fields`, `Content`, and `SEO` tags.
-Select `Content` tag. You will see a "content" field with array of content blocks. Press "Add Template..." button under it. It will open template selector panel at the right.
+Go back to the structure tool and select your home page again. The editor allows you to group document fields by tags to simplify access to different types of fields. You should see tags like `All fields`, `Content`, and `SEO`.
+Select the `Content` tag. You will see a "content" field with an array of content blocks. Click the "Add Template..." button under it. This will open the template selector panel on the right.
 
 ![Template Selector](img/init_system_template_selector.png)
