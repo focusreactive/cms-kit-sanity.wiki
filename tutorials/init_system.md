@@ -92,7 +92,7 @@ The final step initiates a deploy on your Vercel project, so within a few minute
 
 Additionally, you will have a configured local development environment. When the Sanity project is created, you will receive an email invitation to your project.
 
-### Open and Inspect Project Settings
+### 4. Open and Inspect Project Settings
 
 #### Sanity Project Settings
 
@@ -118,7 +118,7 @@ Your Sanity studio will be deployed under the `/admin` route of your website URL
 
 As you open it, you will see available content types in the first column. "Landing" and "Author" might be the first document types you want to inspect. They contain some pre-defined documents to help you start working comfortably with the project.
 
-### Working with Content in Sanity Studio
+### 5. Working with Content in Sanity Studio
 
 Select "landing" in the first column. You will see an initial list of pre-created pages. Select any page, and its content will appear on the right side of the editor. Feel free to edit any value. For example, open the page titled "CMS-KIT-SANITY" (the home page). Locate the "title" field with the value "CMS-KIT-SANITY" and change it to something personal.
 
@@ -134,11 +134,17 @@ Open the "used on one page" dropdown and select an item from the list. You will 
 
 Here, you can preview your page changes immediately as you edit content in the right-hand form. Note the blue bar that appears around the content when your mouse hovers over it. Click on it when you see the blue bar, and the content editor will open and scroll to the field containing that exact content. Editing is simple and intuitive, even with nested arrays and objects.
 
-### Using the Structure Tool and Visual Editor
+*Visual Editing (Image 9)*
+
+![Visual Editing](img/init_system_visual_editing.gif)
+
+
+### Adding Content Blocks with Visual Blocks Selector
 
 Go back to the structure tool and select your home page again. The editor allows you to group document fields by tags to simplify access to different types of fields. You should see tags like `All fields`, `Content`, and `SEO`.
 Select the `Content` tag. You will see a "content" field with an array of content blocks. Click the "Add Template..." button under it. This will open the template selector panel on the right.
 
-*Template Selector (Image 9)*
+*Template Selector (Image 10)*
 
 ![Template Selector](img/init_system_template_selector.png)
+
