@@ -59,13 +59,11 @@ MAX_NUMBER_OF_PROJECTS=7
 REPO_PROD_BRANCH=main
 ```
 
-Open the "Actions" menu in the toolbar of your repository. Wait a few seconds until both steps are finished (green checkboxes indicate that the step is completed).
-Once done, you are ready to clone this project to your machine and start the rollout process.
+Open the "Actions" menu in the toolbar of your repository. Wait a few seconds until both steps are finished (green checkboxes indicate that the step is completed). Once done, you are ready to clone this project to your machine and start the rollout process.
 
 ### 2. Clone the Project to Your Local Development Environment
 
-Retrieve the repository remote URL from the "< > Code" dropdown and `git clone` the project locally (or use your preferred method).
-Navigate to the project folder with `cd your_project_name` and install the dependencies by running `pnpm i` in the project root.
+Retrieve the repository remote URL from the "< > Code" dropdown and `git clone` the project locally (or use your preferred method). Navigate to the project folder with `cd your_project_name` and install the dependencies by running `pnpm i` in the project root.
 
 ### 3. Rollout the System
 
@@ -87,9 +85,26 @@ Once all variables in the `.env` file are specified, the CLI tool will send requ
 - Upload initial content matching the project's content model to the production dataset on Sanity
 - Other minor settings
 
-The final step initiates a deploy on your Vercel project, so within a few minutes, you will be able to access the initial pages of your website and enter the Sanity studio.
+The final step initiates a deploy on your Vercel project, so within a few minutes, you will be able to access the initial pages of your website and enter the Sanity studio. At the end of the process, you will see result URLs with your created projects and the deployed website and Sanity Studio.
 
-Additionally, you will have a configured local development environment. When the Sanity project is created, you will receive an email invitation to your project.
+_Final Step (Image 5)_
+
+![Final Step](img/init_system_final_step.png)
+
+Now your system is ready, and you can open the provided URLs to start working with your newly created projects. You should be able to see your deployed website and access the Sanity Studio. This setup will allow you to manage content seamlessly and deploy changes quickly.
+
+When the Sanity project is created, you will receive an email invitation to your project.
+
+_Home Page (Image 6)_
+
+![Home Page](img/init_system_home_page.png)
+
+Additionally, you will have a configured local development environment. You can use the following commands to continue working locally:
+
+```console
+  > pnpm run build - to build the project locally
+  > pnpm run dev - to start the dev server
+```
 
 ### 4. Open and Inspect Project Settings
 
@@ -97,7 +112,7 @@ Additionally, you will have a configured local development environment. When the
 
 Open and inspect the project settings in your Sanity account.
 
-_Sanity project settings (Image 5)_
+_Sanity project settings (Image 7)_
 
 ![Sanity project settings](img/init_system_sanity_settings.png)
 
@@ -107,7 +122,7 @@ Add an additional CORS origin: `http://localhost:3000`, and allow credentials.
 
 Open and inspect the created project on Vercel.
 
-_Vercel project settings (Image 6)_
+_Vercel project settings (Image 8)_
 
 ![Vercel project settings](img/init_system_vercel_settings.png)
 
@@ -121,36 +136,64 @@ As you open it, you will see available content types in the first column. "Landi
 
 Select "landing" in the first column. You will see an initial list of pre-created pages. Select any page, and its content will appear on the right side of the editor. Feel free to edit any value. For example, open the page titled "CMS-KIT-SANITY" (the home page). Locate the "title" field with the value "CMS-KIT-SANITY" and change it to something personal.
 
-_Editing document (Image 7)_
+_Editing document (Image 9)_
 
 ![Editing document](img/init_system_landing_document.png)
 
 Open the "used on one page" dropdown and select an item from the list. You will be redirected to the Presentation tool, where you can live preview the editing page and visually select elements to edit them.
 
-_Live Preview (Image 8)_
+_Live Preview (Image 10)_
 
 ![Live Preview](img/init_system_presentation_tool.png)
 
 Here, you can preview your page changes immediately as you edit content in the right-hand form. Note the blue bar that appears around the content when your mouse hovers over it. Click on it when you see the blue bar, and the content editor will open and scroll to the field containing that exact content. Editing is simple and intuitive, even with nested arrays and objects.
 
-_Visual Editing (Image 9)_
+_Visual Editing (Image 11)_
 
 ![Visual Editing](img/init_system_visual_editing.gif)
 
 ### 6. Adding Content Blocks with Visual Blocks Selector
 
-Go back to the structure tool and select the page with title "Demo Page". The editor allows you to group document fields by tags to simplify access to different types of fields. You should see tags like `All fields`, `Content`, and `SEO`.
-Select the `Content` tag. You will see a "content" field with an array of content blocks. Click the "Add Template..." button under it. This will open the template selector panel on the right.
+Go back to the structure tool and select the page with title "Demo Page". The editor allows you to group document fields by tags to simplify access to different types of fields. You should see tags like `All fields`, `Content`, and `SEO`. Select the `Content` tag. You will see a "content" field with an array of content blocks. Click the "Add Template..." button under it. This will open the template selector panel on the right.
 
-_Template Selector (Image 10)_
+_Template Selector (Image 12)_
 
 ![Template Selector](img/init_system_template_selector.png)
 
-On this right hand panel you can browse all available content blocks and their variations, that you can insert into the `content` field. This way you can assemble the page from these blocks like a lego. As you insert the block, it will appear on a page with its initial content represented on the image. After that you can open it in the list and edit all fields as you need.
-Find the block with "Feature With Image on the right" title and insert it by pressing big green "Append to content field" button under the block image. As you see it in the bottom of the list, click on it and edit some values. Set the "Custom Title" field to "My new block" - this change will affect only the title of that block in Sanity Studio. Switch to the Presentation tool to preview changes visually.
-Scroll to that block in visual panel and hove mouse above the image at the right side. As the image will be outlined with a blue rectangle click on it. You will see this image opened in the content editor form. Swap this image with another one.
+On this right-hand panel, you can browse all available content blocks and their variations, that you can insert into the `content` field. This way you can assemble the page from these blocks like a lego. As you insert the block, it will appear on a page with its initial content represented on the image. After that, you can open it in the list and edit all fields as you need. Find the block with "Feature With Image on the right" title and insert it by pressing big green "Append to content field" button under the block image. As you see it in the bottom of the list, click on it and edit some values. Set the "Custom Title" field to "My new block" - this change will affect only the title of that block in Sanity Studio. Switch to the Presentation tool to preview changes visually. Scroll to that block
+
+ in visual panel and hover mouse above the image at the right side. As the image will be outlined with a blue rectangle click on it. You will see this image opened in the content editor form. Swap this image with another one.
+
+_Change the image (Image 13)_
 
 ![Change the image](img/init_system_change_image.png)
 
-For that click on a button with three dots at the top right conner and select "media" to open a media browser. Select another image.
+For that click on a button with three dots at the top right corner and select "media" to open a media browser. Select another image.
 
+### 7. Working Locally
+
+As a developer, you might want to work with your project locally. In this scenario, you can edit your project and CMS code and see the changes locally in your browser. Remember that changes in Sanity Studio, content model, components schemas made locally doesn't affect deployed Sanity Studio and the website. While data stored in Sanity datasets are fetched from the cloud database so change your content carefully as it can affect your production website.
+
+Let's build your project on your machine: `pnpm run build`
+
+_Build Step (Image 14)_
+
+![Build Step](img/init_system_build_step.png)
+
+Now you can run your app with `pnpm start`. Open http://localhost:3000/ in your browser to preview your website. Open http://localhost:3000/admin to work with Sanity Studio. Instead of building your app to see the changes you likely prefer to launch it in dev mode to see the changes immediately. Use `pnpm run dev` to run dev server. Use the same links for working with your project.
+
+Now we have prepared and tested system. We are ready for the next steps.
+
+## Summary
+
+In this tutorial, you have successfully set up a production-ready system using CMS-KIT. Here's what we've accomplished:
+
+- Created a GitHub repository containing your project code.
+- Set up a Sanity project for content hosting.
+- Configured a Vercel project for deploying your app and Sanity Studio.
+- Connected these services to ensure seamless deployment and content management.
+- Learned how to work with Sanity Studio to manage and edit content.
+- Explored how to add content blocks and use the visual editor in Sanity Studio.
+- Set up a local development environment for ongoing development and testing.
+
+With this setup, you can efficiently manage your content, make updates, and deploy your application with ease. You're now ready to start building and managing your website.
