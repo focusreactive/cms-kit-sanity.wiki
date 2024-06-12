@@ -93,4 +93,239 @@ Note that you can and are encouraged to create multiple templates for each Conte
 
 We keep JSON files with templates in a separate `templates` folder, but you can follow your preferable approach in organizing your code.
 
-### 3.
+Before continue it's worth noting that now is a good time to `git commit` your current progress.
+
+### 3. Content Block development
+
+Let's go through the major steps of creating a new content block and get familiar with the main aspects and approaches we consider. I'd prefer to create something simple and bright so let's pick one of the awesome Flowbite components compound into blocks. The Flowbite blocks are using the pretty similar concept as we state for our Content Blocks, that's why their blocks are fit very well for our pages.
+
+Take a look at this block https://flowbite.com/blocks/marketing/portfolio/. It has everything we need for our exercise.
+
+![alt text](img/add_cblock_flowbite_block.png)
+
+#### 3.1 Add React Components
+
+You can grab an HTML code of this component and use it in our project. But we need to convert it into React, separate reusable parts, and turn content copies into props. As experienced React developers we can skip that part and jump into a moment where we have already prepared code (of course with ChatGPT help, never try to do it manually).
+
+<details>
+    <summary>Converted Block Code</summary>
+
+Resulting React Code:
+
+```ts
+import React from 'react';
+
+const defaultCards: SimpleCardProps[] = [
+  {
+    company: 'Alphabet Inc.',
+    title: 'Official website',
+    description:
+      'Flowbite helps you connect with friends, family and communities of people who share your interests.',
+    link: '#',
+  },
+  {
+    company: 'Microsoft Corp.',
+    title: 'Management system',
+    description:
+      'Flowbite helps you connect with friends, family and communities of people who share your interests.',
+    link: '#',
+  },
+  {
+    company: 'Adobe Inc.',
+    title: 'Logo design',
+    description:
+      'Flowbite helps you connect with friends, family and communities of people who share your interests.',
+    link: '#',
+  },
+];
+
+const defaultProps: PortfolioBlockProps = {
+  _type: 'tw.newBlock',
+  title: 'Our work',
+  description:
+    'Crafted with skill and care to help our clients grow their business!',
+  cards: defaultCards,
+};
+
+const ArrowIcon: React.FC = () => {
+  return (
+    <svg
+      aria-hidden="true"
+      className="w-5 h-5 ml-2 -mr-1"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 20 20"
+      fill="currentColor"
+    >
+      <path
+        fillRule="evenodd"
+        d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z"
+        clipRule="evenodd"
+      />
+    </svg>
+  );
+};
+
+type SimpleCardProps = {
+  company: string;
+  title: string;
+  description: string;
+  link: string;
+};
+
+const SimpleCard: React.FC<SimpleCardProps> = ({
+  company,
+  title,
+  description,
+  link,
+}) => {
+  return (
+    <div className="space-y-4">
+      <span className="bg-gray-100 text-gray-900 text-xs font-medium inline-flex items-center px-2.5 py-0.5 rounded dark:bg-gray-700 dark:text-gray-300">
+        {company}
+      </span>
+      <h3 className="text-2xl font-bold leading-tight text-gray-900 dark:text-white">
+        {title}
+      </h3>
+      <p className="text-lg font-normal text-gray-500 dark:text-gray-400">
+        {description}
+      </p>
+      <a
+        href={link}
+        title=""
+        className="text-white bg-primary-700 justify-center hover:bg-primary-800 inline-flex items-center focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
+        role="button"
+      >
+        View case study
+        <ArrowIcon />
+      </a>
+    </div>
+  );
+};
+
+type PortfolioBlockProps = ContentBlockGeneric & {
+  title: string;
+  description: string;
+  cards: SimpleCardProps[];
+};
+
+const NewBlock: React.FC<PortfolioBlockProps> = () => {
+  const { title, description, cards } = defaultProps;
+  return (
+    <section className="bg-white dark:bg-gray-900 antialiased">
+      <div className="max-w-screen-xl px-4 py-8 mx-auto lg:px-6 sm:py-16 lg:py-24">
+        <div className="max-w-2xl mx-auto text-center">
+          <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+            {title}
+          </h2>
+          <p className="mt-4 text-base font-normal text-gray-500 sm:text-xl dark:text-gray-400">
+            {description}
+          </p>
+        </div>
+        <div className="grid grid-cols-1 mt-12 text-center sm:mt-16 gap-x-20 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {cards.map((card, index) => (
+            <SimpleCard key={index} {...card} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default withCMS({ sa })(NewBlock);
+```
+
+</details>
+
+After we insert this code into our Components.ts file we can open `/test` page in browser again and see the result
+
+![alt text](img/add_cblock_react_component.png)
+
+While this looks great, all content is still hardcoded in the component's file and thus we can't edit it in CMS. Let's fix this in the next step.
+
+#### 3.2 Define the schema
+
+<details>
+  <summary>
+  Content Block Schema
+  </summary>
+
+```ts
+import {
+  BlockPreview,
+  customRichText,
+} from '@focus-reactive/cms-kit-sanity/sanity';
+import { defineBlockType, defineComponentType } from '../../sa-config';
+
+export const card = defineComponentType(({ df }) => ({
+  name: 'card',
+  type: 'object',
+  title: 'Card',
+  fields: [
+    df({
+      name: 'company',
+      type: 'string',
+      title: 'Company',
+    }),
+    df({
+      name: 'title',
+      type: 'string',
+      title: 'Title',
+    }),
+    df({
+      name: 'description',
+      type: 'text',
+      title: 'Description',
+    }),
+    df({
+      name: 'link',
+      type: 'url',
+      title: 'Link',
+    }),
+  ],
+}));
+
+export const newBlock = defineBlockType(({ df }) => ({
+  name: 'newBlock',
+  type: 'object',
+  title: 'New Block',
+  fields: [
+    df({
+      name: 'title',
+      type: 'string',
+      title: 'Title',
+    }),
+    df({
+      name: 'description',
+      type: customRichText.name,
+      title: 'Description',
+    }),
+    df({
+      name: 'cards',
+      type: 'array',
+      of: [{ type: card.name }],
+      title: 'Cards',
+    }),
+  ],
+  components: { preview: BlockPreview },
+  preview: {
+    select: {
+      customTitle: 'customTitle',
+      components: 'components',
+      blockOptions: 'blockOptions',
+    },
+    // @ts-ignore
+    prepare({ components, blockOptions, customTitle }) {
+      return {
+        title: customTitle || 'Page block',
+        customTitle,
+        components,
+        blockOptions,
+      };
+    },
+  },
+}));
+
+export default [newBlock, card];
+```
+
+</details>
