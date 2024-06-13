@@ -1,10 +1,16 @@
-# Adding new Content Block to Components Set
+Спасибо за предоставленный текст. Давай начнем с его редактирования, чтобы он выглядел профессионально и понятно. Я добавлю необходимые улучшения, такие как нумерацию изображений, заголовки и исправление ошибок.
 
-This tutorial is for developers who want to create their own Content Blocks
+## Edited Tutorial
+
+---
+
+# Adding New Content Block to Components Set
+
+This tutorial is for developers who want to create their own Content Blocks.
 
 ### Expected Outcome
 
-By the end of this tutorial you will create a new Content Block and include it into your project flows
+By the end of this tutorial, you will have created a new Content Block and included it into your project flows.
 
 ### Estimated Time to Complete
 
@@ -12,72 +18,91 @@ Approximately 20 minutes
 
 ### Prerequisites
 
-Before starting this, you have to rollout your system and setup local dev environment. See ["Setting Up the System with CMS-KIT"](https://github.com/focusreactive/cms-kit-sanity/wiki/init_system) tutorial if you haven't done it yet.
+Before starting, ensure you have rolled out your system and set up your local development environment. See the ["Setting Up the System with CMS-KIT"](https://github.com/focusreactive/cms-kit-sanity/wiki/init_system) tutorial if you haven't done it yet.
 
-You have to have at least one Components Set installed into your project. We assume that you have the [base](https://github.com/focusreactive/cms-kit-sanity/tree/main/src/sets/tw-base) Set and all tasks will be based on that set.
+You must have at least one Components Set installed in your project. We assume you have the [base](https://github.com/focusreactive/cms-kit-sanity/tree/main/src/sets/tw-base) Set, and all tasks will be based on that set.
 
 ## Steps to Follow
 
-### 1. Setup dependencies for Component Set
+### 1. Set Up Dependencies for Component Set
 
-A Components Set can come with own dependencies that you need to install separately from the project dependencies.
+A Components Set may come with its own dependencies that you need to install separately from the project dependencies.
 
-Note: you need this step only if you haven't it done before
+**Note:** You need to complete this step only if you haven't done it before.
 
-Enter your Set folder `cd src/sets/tw-base`
+1. Enter your Set folder:
+   ```bash
+   cd src/sets/tw-base
+   ```
+2. Install dependencies:
+   ```bash
+   pnpm i
+   ```
 
-Install dependencies `pnpm i`
+### 2. Add New Dummy Content Block from a Template
 
-### 2. Add new dummy Content Block from a template
+Let's start a new Content Block with the help of a generator. Your `package.json` in the Set root contains a script for that. Launch it with:
+```bash
+pnpm run add:cblock
+```
+It will ask you to input the name for your content block and the folder where it will be located.
 
-Let's start a new Content Block with a generator help. Your `package.json` in the Set root contains a script for that. Launch it with `pnpm run add:cblock` from the Set root. It will ask you to input the name for your content block and a folder where it will be located.
+#### Image 1: Add Content Block CLI
+![Add Content Block CLI](img/add_cblock_generator_cli.png)
 
-![Add Content Block](img/add_cblock_generator_cli.png)
+After the script is finished, start the NextJS Dev server from the project root:
+```bash
+pnpm run dev
+```
+Open the landing pages list in your Sanity Studio locally at [http://localhost:3000/admin/structure/landing](http://localhost:3000/admin/structure/landing). Create a new page where we will work with our new content block. Set the title to "Testing page" and the slug to "test".
 
-As script is finished, start NextJS Dev server with `pnpm run dev` from the project root. Open landing pages list in your Sanity Studio locally - http://localhost:3000/admin/structure/landing. For our purposes let's create a new page where we will work with our new content block. Set title to "Testing page" and slug to "test" on that page.
-Let's see what was added by the generator to our project. Find `content` field on the testing page and press "+ Add Template..." button. A panel with all available content blocks and their templates will appear at the right. Scroll them to find the just created block.
+Find the `content` field on the testing page and press the "+ Add Template..." button. A panel with all available content blocks and their templates will appear on the right. Scroll to find the newly created block.
 
-![alt text](img/add_cblock_block_in_list.png)
+#### Image 2: New Block in Template List
+![New Block in Template List](img/add_cblock_block_in_list.png)
 
-Great! Now we can add this block to our page. Press "Append to content fields" button and wait for a few seconds when the block will appear in the list in your page editor.
-Note that the block is already contains demo content that is shown when it on the panel first and then will appear on the page with the same content.
+Add this block to your page by pressing the "Append to content fields" button. The block will appear in the list in your page editor with demo content.
 
-![alt text](img/add_cblock_page_with_block.png)
+#### Image 3: New Block in Page Editor
+![New Block in Page Editor](img/add_cblock_page_with_block.png)
 
-Let's deep into details about what was added to our code by generator and how can we deal with it.
+Let's dive into the details about what was added to our project by the generator and how we can work with it.
 
-![alt text](img/add_cblock_changes.png)
+#### Image 4: Code Changes
+![Code Changes](img/add_cblock_changes.png)
 
 #### 2.1 React Component
 
-Fist of all a new folder "NewBlock" was added to `ContentBlocks` folder. It contains everything related to the new block. Open `src/sets/tw-base/ContentBlocks/NewBlock/Component.tsx` in your IDE. You will find `NewBlock` React component inside. It's the place where you define how your Content Block will be rendered on pages and in the "Adding Template" panel in Sanity Studio. Feel free to have fun here and use your favorite React development practices. Organize the code as you see fit, depending on the size of the component and your preferred approach.
+A new folder "NewBlock" was added to the `ContentBlocks` folder. It contains everything related to the new block. Open `src/sets/tw-base/ContentBlocks/NewBlock/Component.tsx` in your IDE. You will find the `NewBlock` React component inside. This is where you define how your Content Block will be rendered on pages and in the "Adding Template" panel in Sanity Studio. Feel free to use your favorite React development practices and organize the code as you see fit.
 
 #### 2.2 Adapter Functions
 
-Note that we wrap our "NewBlock" component into `withCMS` HOC and pass `sa` function into it. Open `sa-adapters.ts` file and see the code of that function. It has `AdapterFn` type. The purpose of adapter functions is to convert a data fetched from CMS into a React Component props. Why we can't pass data to components directly? Actually we can, but this approach has some advantages:
+Note that we wrap our `NewBlock` component with the `withCMS` HOC and pass the `sa` function into it. Open the `sa-adapters.ts` file and see the code of that function. It has the `AdapterFn` type. The purpose of adapter functions is to convert data fetched from CMS into React component props.
 
-1. As components from a Components Set are intended to be compatible with different CMSs we have to adapt them to content shapes of these CMSs. Despite we utilize the maximum similar content models for each supported CMS we still can't avoid some tech details leading to slightly different data format. To overcome this difference we split our code into a single reusable React Component and adapter functions that are depend on the CMS.
-2. We provide some reusable helper components to handle common cases like Images, Links, Formatted text and so on. To keep components compatible we alternate incoming data into compatible format when we need.
-3. You might want to do some preparation work before passing data into component props. For example adapter function is a good place for cleaning steganography markers with `@vercel/stega`.
+Why can't we pass data to components directly? Actually, we can, but this approach has some advantages:
 
-Notice that p.1 is actually only for reusable Components Sets. If you're working on a project with a specific CMS and don't plan to share your components, feel free to keep the Adapter Function minimal and organize the rest of the code wherever it's most convenient for you.
+1. As components from a Components Set are intended to be compatible with different CMSs, we have to adapt them to the content shapes of these CMSs. Despite utilizing the most similar content models for each supported CMS, we can't avoid some tech details leading to slightly different data formats. To overcome this difference, we split our code into a single reusable React component and adapter functions that depend on the CMS.
+2. We provide some reusable helper components to handle common cases like Images, Links, Formatted text, and so on. To keep components compatible, we convert incoming data into a compatible format when needed.
+3. You might want to do some preparation work before passing data into component props. For example, the adapter function is a good place for cleaning steganography markers with `@vercel/stega`.
+
+Note that point 1 is only for reusable Components Sets. If you're working on a project with a specific CMS and don't plan to share your components, feel free to keep the Adapter Function minimal and organize the rest of the code wherever it's most convenient for you.
 
 #### 2.3 Content Block Schema
 
-For each Content Block we have to define its schema - the set of fields of a certain type which will be included into project's content model. When Content Editors work with this block in CMS and edit its content, they see it in a editor which shows fields specified in the Content Block schema. Open `sa-schema.ts` and find `newBlock` - this is the definition of the blocks schema. Note that we use some helpers for creating it.
+For each Content Block, we have to define its schema—the set of fields of a certain type included in the project's content model. When Content Editors work with this block in the CMS and edit its content, they see it in an editor that shows fields specified in the Content Block schema. Open `sa-schema.ts` and find `newBlock`—this is the definition of the block's schema. Note that we use some helpers for creating it:
 
-- defineBlockType - this function defines the schema for content block level.
-- `imageWithMetadata.name` - use it when you need to have an field for an image. It has some advantage over the standard `image` field type.
-- `customRichText.name` - Formatted text helper field type
-- `blockOptions.name` - keep some common Content Block options which you might want to have in your block's schema
+- `defineBlockType`: Defines the schema for the content block level.
+- `imageWithMetadata.name`: Use this when you need a field for an image. It has some advantages over the standard `image` field type.
+- `customRichText.name`: Formatted text helper field type.
+- `blockOptions.name`: Common Content Block options you might want to have in your block's schema.
 
-Note how we export the schema definition:
+We export the schema definition as follows:
 
 ```ts
 export default [newBlock];
 ```
 
-this is enough to register this new schema in project's model. Some time you will need to specify additional schemas for your component. Export them as well inside the array:
+This is enough to register this new schema in the project's model. Sometimes you will need to specify additional schemas for your component. Export them as well inside the array:
 
 ```ts
 export default [newBlock, newBlockCard];
@@ -85,27 +110,28 @@ export default [newBlock, newBlockCard];
 
 #### 2.4 Templates
 
-Templates are predefined content examples for your Content Block. You have to have at least one template that will appear in the "Adding Template" panel in CMS so Content Creators will be able to select it and add to a page. Note that a template rendered by a component is the only mean how Content Creator can recognize and deal with your Content Block. On the other hand this way you providing a visual representation of the real appearance that works better then hundreds of words. We utilizing "Show, don't tell" approach here.
+Templates are predefined content examples for your Content Block. You must have at least one template that will appear in the "Adding Template" panel in the CMS, so Content Creators can select it and add it to a page. Note that a template rendered by a component is the only way Content Creators can recognize and deal with your Content Block. This way, you provide a visual representation of the real appearance, which works better than hundreds of words. We utilize the "Show, don't tell" approach here.
 
-Open `sa-templates.ts` file. You will find two important things here. The template definition object of `SanityTemplate` type where you give a name, title, category to a template and the `newBlockDefaultJSON` JSON file that contains actual data of initial content. We export templates similar way as we do for schemas.
+Open the `sa-templates.ts` file. You will find two important things here: the template definition object of the `SanityTemplate` type, where you give a name, title, and category to a template, and the `newBlockDefaultJSON` JSON file that contains the actual data of the initial content. We export templates in a similar way to schemas.
 
-Note that you can and are encouraged to create multiple templates for each Content Block. Have your Content Block different theme appearance, layouts or sub components? Create a template per each edge case and show all possible use cases you're provided. Finally Content Creators can only see the titles and appearance of different blocks and have no idea about what the name of React component rendering it - this is not in their responsibility scope.
+You are encouraged to create multiple templates for each Content Block. Have your Content Block with different theme appearances, layouts, or subcomponents? Create a template for each edge case and show all possible use cases you're providing. Finally, Content Creators can only see the titles and appearances of different blocks and have no idea about the name of the React component rendering it—this is not within their responsibility scope.
 
-We keep JSON files with templates in a separate `templates` folder, but you can follow your preferable approach in organizing your code.
+We keep JSON files with templates in a separate `templates` folder, but you can follow your preferred approach in organizing your code.
 
-Before continue it's worth noting that now is a good time to `git commit` your current progress.
+Before continuing, it's worth noting that now is a good time to `git commit` your current progress.
 
-### 3. Content Block development
+### 3. Content Block Development
 
-Let's go through the major steps of creating a new content block and get familiar with the main aspects and approaches we consider. I'd prefer to create something simple and bright so let's pick one of the awesome Flowbite components compound into blocks. The Flowbite blocks are using the pretty similar concept as we state for our Content Blocks, that's why their blocks are fit very well for our pages.
+Let's go through the major steps of creating a new content block and get familiar with the main aspects and approaches we consider. I'd prefer to create something simple and bright, so let's pick one of the awesome Flowbite components and combine it into blocks. The Flowbite blocks use a similar concept to our Content Blocks, which makes them fit well for our pages.
 
-Take a look at this block https://flowbite.com/blocks/marketing/portfolio/. It has everything we need for our exercise.
+Take a look at this block: [Flowbite Marketing Portfolio](https://flowbite.com/blocks/marketing/portfolio/). It has everything we need for our exercise.
 
-![alt text](img/add_cblock_flowbite_block.png)
+#### Image 5: Flowbite Marketing Portfolio Block
+![Flowbite Marketing Portfolio Block](img/add_cblock_flowbite_block.png)
 
 #### 3.1 Add React Components
 
-You can grab an HTML code of this component and use it in our project. But we need to convert it into React, separate reusable parts, and turn content copies into props. As experienced React developers we can skip that part and jump into a moment where we have already prepared code (of course with ChatGPT help, never try to do it manually).
+You can grab the HTML code of this component and use it in our project. But we need to convert it into React, separate reusable parts, and turn content copies into props. As experienced React developers, we can skip that part and jump to the moment where we have already prepared code (of course, with ChatGPT's help, never try to do it manually).
 
 <details>
     <summary>Converted Block Code</summary>
@@ -134,7 +160,9 @@ const defaultCards: SimpleCardProps[] = [
   },
   {
     company: 'Adobe Inc.',
-    title: 'Logo design',
+    title: '
+
+Logo design',
     description:
       'Flowbite helps you connect with friends, family and communities of people who share your interests.',
     link: '#',
@@ -238,20 +266,19 @@ export default withCMS({ sa })(NewBlock);
 
 </details>
 
-After we insert this code into our Components.ts file we can open `/test` page in browser again and see the result
+After inserting this code into our `Component.tsx` file, we can open the `/test` page in the browser to see the result.
 
-![alt text](img/add_cblock_react_component.png)
+#### Image 6: React Component Rendered
+![React Component Rendered](img/add_cblock_react_component.png)
 
-While this looks great, all content is still hardcoded in the component's file and thus we can't edit it in CMS. Let's fix this in the next step.
+While this looks great, all content is still hardcoded in the component's file, so we can't edit it in the CMS. Let's fix this in the next step.
 
-#### 3.2 Define the schema
+#### 3.2 Define the Schema
 
-Now we need to describe our Content Block props in terms of content fields. Let's split it same way as our components designed: `newBlock` schema for the main component and `simpleCard` for the card component. See what I have now:
+Now we need to describe our Content Block props in terms of content fields. Let's split it the same way our components are designed: `newBlock` schema for the main component and `simpleCard` for the card component. See the schema definition below:
 
 <details>
-  <summary>
-  Content Block Schema
-  </summary>
+  <summary>Content Block Schema</summary>
 
 ```ts
 // sa-schema.ts
@@ -336,22 +363,23 @@ export default [newBlock, simpleCard];
 
 </details>
 
-Open the page where we have added this Content Block in Sanity Studio and open that block for editing. You will see errors and warnings about the current content. That is fine - Sanity notify us that existing object in dataset not matching the new schema. We are here right to fix this.
-Remove all unnecessary values using the provided buttons or manually. Now let's feel the block with the content we need. You can grab values just from the `defaultProps` object in your component code. Don't forget to create three cards and fill values inside them.
+Open the page where we have added this Content Block in Sanity Studio and open that block for editing. You will see errors and warnings about the current content. This is fine—Sanity is notifying us that the existing object in the dataset doesn't match the new schema. We are here to fix this. Remove all unnecessary values using the provided buttons or manually. Now let's fill the block with the content we need. You can grab values just from the `defaultProps` object in your component code. Don't forget to create three cards and fill in their values.
 
-![alt text](img/add_cblock_filling_content.png)
+#### Image 7: Filling Content in Sanity Studio
+![Filling Content in Sanity Studio](img/add_cblock_filling_content.png)
 
-Now we have content in the CMS but our component still shows hardcoded values. Let's change this.
+Now we have content in the CMS, but our component still shows hardcoded values. Let's change this.
 
-#### 3.3 Pass content into Content Block through adapter function
+#### 3.3 Pass Content into Content Block Through Adapter Function
 
-Let's switch to data coming from CMS. For that I can use props passing to the component.
+Let's switch to data coming from the CMS. We can use props passing to the component.
 
-![alt text](img/add_cblock_component_change.png)
+#### Image 8: Component Changes for CMS Data
+![Component Changes for CMS Data](img/add_cblock_component_change.png)
 
-Update the component as on the screenshot above. Note that we even didn't touch adapter function yet.
+Update the component as shown above. Note that we haven't touched the adapter function yet.
 
-Let's have a look at our adapter function:
+Let's look at our adapter function:
 
 ```ts
 export const sa: AdapterFn = (cmsProps: SaProps) => {
@@ -362,7 +390,7 @@ export const sa: AdapterFn = (cmsProps: SaProps) => {
 };
 ```
 
-As we can see, it simply passes all the data through itself and adds an additional property, `key`. We need to specify `key` props for components in array so React can better handle them. The common practice when you're working with Headless CMS is to use document ID or object Key parameters for `key` props. In Sanity objects has `_key` tech field which is match out needs. So we could do it as:
+As we can see, it simply passes all the data through itself and adds an additional property, `key`. We need to specify `key` props for components in arrays so React can better handle them. The common practice when working with a Headless CMS is to use the document ID or object Key parameters for `key` props. In Sanity, objects have a `_key` tech field, which matches our needs. So we could do it like this:
 
 ```ts
 return {
@@ -371,9 +399,9 @@ return {
 };
 ```
 
-but we utilize convenient helper function that knows all CMSs formats and can help us to extract the value we need.
+but we utilize a convenient helper function that knows all CMS formats and can help us extract the value we need.
 
-Now we can spot a problem - inside our Content Block we also have an array of cards and now we use array indexes for keys. Our perfectionism demands that we immediately switch to best practices and also use keys from the CMS for this. Technically we could do it this way:
+Now we can spot a problem—inside our Content Block, we also have an array of cards, and now we use array indexes for keys. Our perfectionism demands that we immediately switch to best practices and also use keys from the CMS for this. Technically we could do it like this:
 
 ```ts
 {
@@ -389,30 +417,20 @@ or
 }
 ```
 
-<!-- After that let's prepare ourself for a future scalability. For that we will add adapter function for SimpleCard component as well. Let's solve it with the adapter function. Open sa-adapters.ts and add this code:
+You probably noticed that in certain cases, our component throws an error when the `cards` prop isn't passed into it. This could happen when you're working with content in the CMS and haven't created any cards yet. While we can handle it inside a component, and this should be considered a good practice when working with a cloud database, I'd
 
-```ts
-export const saSimpleCard: AdapterFn = (cmsProps) => {
-  return {
-    key: getCmsKey(cmsProps),
-    ...cmsProps,
-  };
-};
-```
+ like to show how to solve this on the adapter function level.
 
-yes it looks totally the same, but I want it to be a separate function. Now we can wrap `SimpleCard` into `withCMS` HOC and pass the `saSimpleCard` into `sa` field. -->
+#### 3.4 Update Template
 
-You probable noticed that in certain cases our component throws error when `cards` prop wouldn't passed into it. This could happen when you working with content in CMS and didn't create no one card. While we can handle it inside a component and this should be considered as a good practice when working with cloud database, I'd like to show how to solve this on the adapter function level.
+Now let's update the template with our new content so it will look exactly the same on the panel. Open this content block in Sanity Studio. Open the "Current Value" dialog window.
 
-#### 3.4 Update template
+#### Image 9: Grabbing Current Content Value
+![Grabbing Current Content Value](img/add_cblock_grab_content.png)
 
-Now let's update the template with our new content so it will look exactly the same on the panel. Open this content block in Sanity Studio. Open "Current Value" dialog window.
+Copy the JSON with the current block content and paste it into `templates/sa-mock-default.json`. As you save it, you will see the template in the panel in the CMS, and it's available for adding to a page with that saved content.
 
-![alt text](img/add_cblock_grab_content.png)
-
-Copy the JSON with the current block content and paste it into `templates/sa-mock-default.json`. As you save it - you will see that template in the panel in CMS and it's available for adding to a page with that saved content.
-
-In `sa-templates.ts` we can adjust title and other details of the template. Let's change some minor details to make it looking event more clear for Content Creators:
+In `sa-templates.ts`, we can adjust the title and other details of the template. Let's change some minor details to make it look even clearer for Content Creators:
 
 ```ts
 const newBlockDefault: SanityTemplate = {
@@ -428,8 +446,15 @@ const newBlockDefault: SanityTemplate = {
 };
 ```
 
-### Test created block
+### 4. Test the Created Block
 
-Now build the app `pnpm run build && pnpm start`
+Build the app:
+```bash
+pnpm run build && pnpm start
+```
 
-Open the Sanity Studio and add new version of the component to the page
+Open the Sanity Studio and add the new version of the component to the page. You should now see the updated component with dynamic content from the CMS.
+
+---
+
+With these steps completed, you should have a fully functional Content Block integrated into your CMS-KIT project. Happy coding!
