@@ -113,6 +113,8 @@ You can grab an HTML code of this component and use it in our project. But we ne
 Resulting React Code:
 
 ```ts
+// Component.tsx
+
 import React from 'react';
 
 const defaultCards: SimpleCardProps[] = [
@@ -244,22 +246,26 @@ While this looks great, all content is still hardcoded in the component's file a
 
 #### 3.2 Define the schema
 
+Now we need to describe our Content Block props in terms of content fields. Let's split it same way as our components designed: `newBlock` schema for the main component and `simpleCard` for the card component. See what I have now:
+
 <details>
   <summary>
   Content Block Schema
   </summary>
 
 ```ts
+// sa-schema.ts
+
 import {
   BlockPreview,
   customRichText,
 } from '@focus-reactive/cms-kit-sanity/sanity';
 import { defineBlockType, defineComponentType } from '../../sa-config';
 
-export const card = defineComponentType(({ df }) => ({
-  name: 'card',
+export const simpleCard = defineComponentType(({ df }) => ({
+  name: 'simpleCard',
   type: 'object',
-  title: 'Card',
+  title: 'Simple Card',
   fields: [
     df({
       name: 'company',
@@ -296,13 +302,13 @@ export const newBlock = defineBlockType(({ df }) => ({
     }),
     df({
       name: 'description',
-      type: customRichText.name,
+      type: 'text',
       title: 'Description',
     }),
     df({
       name: 'cards',
       type: 'array',
-      of: [{ type: card.name }],
+      of: [{ type: simpleCard.name }],
       title: 'Cards',
     }),
   ],
@@ -325,7 +331,105 @@ export const newBlock = defineBlockType(({ df }) => ({
   },
 }));
 
-export default [newBlock, card];
+export default [newBlock, simpleCard];
 ```
 
 </details>
+
+Open the page where we have added this Content Block in Sanity Studio and open that block for editing. You will see errors and warnings about the current content. That is fine - Sanity notify us that existing object in dataset not matching the new schema. We are here right to fix this.
+Remove all unnecessary values using the provided buttons or manually. Now let's feel the block with the content we need. You can grab values just from the `defaultProps` object in your component code. Don't forget to create three cards and fill values inside them.
+
+![alt text](img/add_cblock_filling_content.png)
+
+Now we have content in the CMS but our component still shows hardcoded values. Let's change this.
+
+#### 3.3 Pass content into Content Block through adapter function
+
+Let's switch to data coming from CMS. For that I can use props passing to the component.
+
+![alt text](img/add_cblock_component_change.png)
+
+Update the component as on the screenshot above. Note that we even didn't touch adapter function yet.
+
+Let's have a look at our adapter function:
+
+```ts
+export const sa: AdapterFn = (cmsProps: SaProps) => {
+  return {
+    key: getCmsKey(cmsProps),
+    ...cmsProps,
+  };
+};
+```
+
+As we can see, it simply passes all the data through itself and adds an additional property, `key`. We need to specify `key` props for components in array so React can better handle them. The common practice when you're working with Headless CMS is to use document ID or object Key parameters for `key` props. In Sanity objects has `_key` tech field which is match out needs. So we could do it as:
+
+```ts
+return {
+  key: cmsProps._key,
+  ...cmsProps,
+};
+```
+
+but we utilize convenient helper function that knows all CMSs formats and can help us to extract the value we need.
+
+Now we can spot a problem - inside our Content Block we also have an array of cards and now we use array indexes for keys. Our perfectionism demands that we immediately switch to best practices and also use keys from the CMS for this. Technically we could do it this way:
+
+```ts
+{
+  cards.map((card) => <SimpleCard key={card._key} {...card} />);
+}
+```
+
+or
+
+```ts
+{
+  cards.map((card) => <SimpleCardCMS key={getCmsKey(card)} {...card} />);
+}
+```
+
+<!-- After that let's prepare ourself for a future scalability. For that we will add adapter function for SimpleCard component as well. Let's solve it with the adapter function. Open sa-adapters.ts and add this code:
+
+```ts
+export const saSimpleCard: AdapterFn = (cmsProps) => {
+  return {
+    key: getCmsKey(cmsProps),
+    ...cmsProps,
+  };
+};
+```
+
+yes it looks totally the same, but I want it to be a separate function. Now we can wrap `SimpleCard` into `withCMS` HOC and pass the `saSimpleCard` into `sa` field. -->
+
+You probable noticed that in certain cases our component throws error when `cards` prop wouldn't passed into it. This could happen when you working with content in CMS and didn't create no one card. While we can handle it inside a component and this should be considered as a good practice when working with cloud database, I'd like to show how to solve this on the adapter function level.
+
+#### 3.4 Update template
+
+Now let's update the template with our new content so it will look exactly the same on the panel. Open this content block in Sanity Studio. Open "Current Value" dialog window.
+
+![alt text](img/add_cblock_grab_content.png)
+
+Copy the JSON with the current block content and paste it into `templates/sa-mock-default.json`. As you save it - you will see that template in the panel in CMS and it's available for adding to a page with that saved content.
+
+In `sa-templates.ts` we can adjust title and other details of the template. Let's change some minor details to make it looking event more clear for Content Creators:
+
+```ts
+const newBlockDefault: SanityTemplate = {
+  name: 'newBlock',
+  type: newBlock.name,
+  namespace: namespace.name,
+  title: 'Portfolio',
+  description: 'Company portfolio with cards',
+  category: TemplateCategory.pageBlock,
+  area: TemplateArea.marketing,
+  template: newBlockDefaultJSON,
+  height: 600 + 4, // 4 is iframe border
+};
+```
+
+### Test created block
+
+Now build the app `pnpm run build && pnpm start`
+
+Open the Sanity Studio and add new version of the component to the page
