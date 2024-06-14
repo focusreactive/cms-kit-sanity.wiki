@@ -1,40 +1,40 @@
-# Adding New Content Block to Components Set
+# Adding a New Content Block to the Components Set
 
-This tutorial is for developers who want to extend their project with new components. It's the starting point where we will learn how to create and develop a Content Block. See the follow up tutorial to go deeper into a process of development with CMS-KIT
+This tutorial is designed for developers looking to extend their project with new components. It serves as a starting point for learning how to create and develop a Content Block. For a more in-depth look at the development process with CMS-KIT, refer to the follow-up tutorials.
 
 ### Expected Outcome
 
-By the end of this tutorial, you will have created a new Content Block and make it available for Content Creators
+By the end of this tutorial, you will have created a new Content Block and made it available for Content Creators.
 
 ### Estimated Time to Complete
 
 Approximately 20 minutes
 
-### Good to know
+### Good to Know
 
-**Content Block** - this is a piece of your project representing a modular unit having the following major attributes: UI, React Component, CMS Schema, Content example. Content blocks are available in CMS for Content Creators, and they can put them into a page, and edit content a specific Content Block entry. In the project code, Content Blocks are represented by React components where CMS content is passed via props. Typically Content Blocks has an full width rectangle shape UI on a page, with logically tied content, and visually separated from other Content Blocks. They are kind of "lego" modules used for building an entire landing page. See mode details in [Content Blocks](content-blocks) documentation.
+**Content Block**: A Content Block is a modular unit of your project with the following key attributes: UI, React Component, CMS Schema, and Content Example. Content Blocks are available in the CMS for Content Creators, allowing them to place these blocks on a page and edit the content of each specific block entry. In the project code, Content Blocks are represented by React components, with CMS content passed via props. Typically, Content Blocks have a full-width rectangular UI on a page, with logically tied content that is visually separated from other blocks. They function like "lego" modules used to build an entire landing page. For more details, see the [Content Blocks](content-blocks) documentation.
 
-**Components Set** - this is a collection of Content Blocks and related things: Sub Blocks, Components, Page templates, queries, schemas, and so on. Usually Components Set have an amount of compatible visually and technically parts. See more in [documentation](component-sets).
+**Components Set**: A Components Set is a collection of Content Blocks and related items such as Sub Blocks, Components, Page templates, queries, schemas, and more. Typically, a Components Set comprises visually and technically compatible parts. For more information, see the [Components Set](component-sets) documentation.
 
 ### Prerequisites
 
-Before starting, ensure you have rolled out your system and set up your local development environment. See the ["Setting Up the System with CMS-KIT"](https://github.com/focusreactive/cms-kit-sanity/wiki/init_system) tutorial if you haven't done it yet.
+Before you begin, ensure that your system is set up and your local development environment is configured. If you haven't done this yet, refer to the ["Setting Up the System with CMS-KIT"](https://github.com/focusreactive/cms-kit-sanity/wiki/init_system) tutorial.
 
-You must have at least one Components Set installed in your project. We assume you have the [tw-base](https://github.com/focusreactive/cms-kit-sanity/tree/main/src/sets/tw-base) Set, and all tasks will be based on that set. If you started your project from the [CMS-KIT-Sanity](https://github.com/focusreactive/cms-kit-sanity) template, you should have a Components Set in your `src/sets/tw-base` folder.
+You must have at least one Components Set installed in your project. For this tutorial, we will assume you have the [tw-base](https://github.com/focusreactive/cms-kit-sanity/tree/main/src/sets/tw-base) Set installed, as all tasks will be based on it. If you started your project from the [CMS-KIT-Sanity](https://github.com/focusreactive/cms-kit-sanity) template, you should already have that Components Set in your `src/sets/tw-base` folder.
 
 ## Steps to Follow
 
-### 1. Set Up Dependencies for Component Set
+### 1. Set Up Dependencies for the Component Set
 
-A Components Set may come with its own dependencies that you need to install separately from the project dependencies.
+A Components Set may have its own dependencies that need to be installed separately from the project dependencies.
 
-**Note:** You need to complete this step only once and only if you haven't done it before.
+**Note:** You need to complete this step only once, and only if you haven't done it before.
 
-1. Enter your Set folder:
+1. Navigate to your Set folder:
    ```bash
    cd src/sets/tw-base
    ```
-2. Install dependencies:
+2. Install the dependencies:
    ```bash
    pnpm i
    ```
@@ -47,7 +47,7 @@ Let's start a new Content Block with the help of a generator. Your `package.json
 pnpm run add:cblock
 ```
 
-It will ask you to input the name for your content block and the folder where it will be located. Give it a solid reasonable name in **PascalCase**. I will proudly name it as "NewBlock" to use in this tutorial.
+It will ask you to input the name for your content block and the folder where it will be located. Give it a solid, reasonable name in **PascalCase**. I will proudly name it "NewBlock" to use in this tutorial.
 
 #### Image 1: Add Content Block CLI
 
@@ -67,13 +67,14 @@ Find the `content` field on the testing page and press the "+ Add Template..." b
 
 ![New Block in Template List](img/add_cblock_block_in_list.png)
 
->  **troubleshooting:**
+> **Troubleshooting:**
 >
-> Due to NextJS caching specifics and a way of how initial data collected in Sanity Studio. You might don't see the added Content block in the templates list immediately. Don't panic and do the following steps:
-> 1 restart the dev server `pnpm run dev`
-> 2 open Sanity Studio from its main page http://localhost:3000/admin/structure
-> 3 open the document and the templates panel
-> if doesn't help, do `pnpm run build && pnpm start` and repeat steps 2-3
+> Due to NextJS caching specifics and how initial data is collected in Sanity Studio, you might not see the added Content Block in the templates list immediately. Don't panic and follow these steps:
+>
+> 1. Restart the dev server `pnpm run dev`
+> 2. Open Sanity Studio from its main page [http://localhost:3000/admin/structure](http://localhost:3000/admin/structure)
+> 3. Open the document and the templates panel
+>    If it doesn't help, run `pnpm run build && pnpm start` and repeat steps 2-3.
 
 Add this block to your page by pressing the "Append to content fields" button. The block will appear in the list in your page editor with demo content.
 
@@ -177,9 +178,7 @@ const defaultCards: SimpleCardProps[] = [
   },
   {
     company: 'Adobe Inc.',
-    title: '
-
-Logo design',
+    title: 'Logo design',
     description:
       'Flowbite helps you connect with friends, family and communities of people who share your interests.',
     link: '#',
@@ -391,7 +390,9 @@ Now we have content in the CMS, but our component still shows hardcoded values. 
 
 #### 3.3 Pass Content into Content Block Through Adapter Function
 
-Let's switch to data coming from the CMS. We can use props passing to the component.
+Let's switch to data coming from the CMS. We
+
+can use props passing to the component.
 
 #### Image 8: Component Changes for CMS Data
 
@@ -437,9 +438,7 @@ or
 }
 ```
 
-You probably noticed that in certain cases, our component throws an error when the `cards` prop isn't passed into it. This could happen when you're working with content in the CMS and haven't created any cards yet. While we can handle it inside a component, and this should be considered a good practice when working with a cloud database, I'd
-
-like to show how to solve this on the adapter function level.
+You probably noticed that in certain cases, our component throws an error when the `cards` prop isn't passed into it. This could happen when you're working with content in the CMS and haven't created any cards yet. While we can handle it inside a component, and this should be considered a good practice when working with a cloud database, I'd like to show how to solve this on the adapter function level.
 
 #### 3.4 Update Template
 
