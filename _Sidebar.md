@@ -1,12 +1,12 @@
 ### Getting started
 
-1. [How to start the project](/tutorials/init_system.md)
-2. [Add new Content Block](/tutorials/add_cblock.md)
+1. [How to start the project](tutorials/init_system.md)
+2. [Add new Content Block](tutorials/add_cblock.md)
 
 ### Documentation
 
-3. [Content Blocks](/content-blocks.md)
-4. [Components Sets](/component-sets.md)
+3. [Content Blocks](content-blocks.md)
+4. [Components Sets](component-sets.md)
 
 ### Related links
 
