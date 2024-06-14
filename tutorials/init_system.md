@@ -21,12 +21,14 @@ Approximately 5 minutes
 Before starting, ensure you have the following:
 
 - Registered and logged in to your [GitHub](https://github.com/), [Vercel](https://vercel.com/), and [Sanity](https://www.sanity.io/) accounts.
+- [Vercel app](https://github.com/apps/vercel) should be installed in your Github account or for your Github org where you plan to host your project
+- In Sanity you have to [create](https://www.sanity.io/manage/create-new-team) at least one org to use it for keeping your projects (it's free and you don't need to fill the credit card fields)
 - Basic knowledge of web development and a suitable development environment.
 
 All services offer free plans sufficient for the initial setup.
 
-- **Node.js**: Version 20.0 or higher is required.
-- **PNPM**: This tutorial uses the [PNPM](https://pnpm.io/) package manager, but you can use your preferred package manager if desired. Refer to your package manager's documentation if you encounter any issues.
+- **Node.js**: Version 20.0 or higher is required. Version 20 is recommended (any minor version)
+- **PNPM**: Version 9 of [PNPM](https://pnpm.io/) is required. Check it with `pnpm i`
 
 ## Steps to Follow
 
@@ -38,7 +40,7 @@ _Use this template dropdown (Image 1)_
 
 ![Use this template dropdown](img/init_system_template_dropdown.png)
 
-You will be directed to a page where you can specify the details for creating the repository. Enter the name and the organization/owner of the repository. Choose whether you want this project to be public or private. Typically, you only need to include the default branch.
+You will be directed to a page where you can specify the name and org for a new project. Use default settings.
 
 _Creating repository page (Image 2)_
 
@@ -75,6 +77,14 @@ _Rollout CLI (Image 4)_
 
 The tool will prompt you to create authentication tokens for Vercel and Sanity. Refer to the terminal instructions for details. If you need to restart the process, the tool will detect existing tokens in your `.env` file and offer to use them or allow you to input new ones.
 
+> **troubleshooting:**
+>
+> 1. Read the [Prerequisites](#prerequisites)
+> 2. Follow tips and instructions in your terminal when working with the rollout script
+> 3. Check your node version with `node -v`
+> 4. Check your pnpm version with `pnpm -v`
+> 5. You can break and restart your `rollout` process. Previously entered values will be stored in .env file and will be offered to reuse them next time. Note that if you already created Vercel project, you have to set another project name or delete existing project to create a new one with the same name
+
 Once all variables in the `.env` file are specified, the CLI tool will send requests to create new projects on your behalf in Vercel and Sanity. After the projects are created, it will configure and set up:
 
 - Environment variables in the Vercel project
@@ -85,7 +95,7 @@ Once all variables in the `.env` file are specified, the CLI tool will send requ
 - Upload initial content matching the project's content model to the production dataset on Sanity
 - Other minor settings
 
-The final step initiates a deploy on your Vercel project, so within a few minutes, you will be able to access the initial pages of your website and enter the Sanity studio. At the end of the process, you will see result URLs with your created projects and the deployed website and Sanity Studio.
+The final step initiates a deploy on your Vercel project, so within a few minutes, you will be able to access the initial pages of your website and enter the Sanity studio. At the end of the process, you will see result URLs with your created projects and the deployed website and Sanity Studio. Store these URLs to use them later.
 
 _Final Step (Image 5)_
 
@@ -162,7 +172,7 @@ _Template Selector (Image 12)_
 
 On this right-hand panel, you can browse all available content blocks and their variations, that you can insert into the `content` field. This way you can assemble the page from these blocks like a lego. As you insert the block, it will appear on a page with its initial content represented on the image. After that, you can open it in the list and edit all fields as you need. Find the block with "Feature With Image on the right" title and insert it by pressing big green "Append to content field" button under the block image. As you see it in the bottom of the list, click on it and edit some values. Set the "Custom Title" field to "My new block" - this change will affect only the title of that block in Sanity Studio. Switch to the Presentation tool to preview changes visually. Scroll to that block
 
- in visual panel and hover mouse above the image at the right side. As the image will be outlined with a blue rectangle click on it. You will see this image opened in the content editor form. Swap this image with another one.
+in visual panel and hover mouse above the image at the right side. As the image will be outlined with a blue rectangle click on it. You will see this image opened in the content editor form. Swap this image with another one.
 
 _Change the image (Image 13)_
 

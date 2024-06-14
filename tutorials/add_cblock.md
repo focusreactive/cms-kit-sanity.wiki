@@ -1,26 +1,26 @@
-Спасибо за предоставленный текст. Давай начнем с его редактирования, чтобы он выглядел профессионально и понятно. Я добавлю необходимые улучшения, такие как нумерацию изображений, заголовки и исправление ошибок.
-
-## Edited Tutorial
-
----
-
 # Adding New Content Block to Components Set
 
-This tutorial is for developers who want to create their own Content Blocks.
+This tutorial is for developers who want to extend their project with new components. It's the starting point where we will learn how to create and develop a Content Block. See the follow up tutorial to go deeper into a process of development with CMS-KIT
 
 ### Expected Outcome
 
-By the end of this tutorial, you will have created a new Content Block and included it into your project flows.
+By the end of this tutorial, you will have created a new Content Block and make it available for Content Creators
 
 ### Estimated Time to Complete
 
 Approximately 20 minutes
 
+### Good to know
+
+**Content Block** - this is a piece of your project representing a modular unit having the following major attributes: UI, React Component, CMS Schema, Content example. Content blocks are available in CMS for Content Creators, and they can put them into a page, and edit content a specific Content Block entry. In the project code, Content Blocks are represented by React components where CMS content is passed via props. Typically Content Blocks has an full width rectangle shape UI on a page, with logically tied content, and visually separated from other Content Blocks. They are kind of "lego" modules used for building an entire landing page. See mode details in [Content Blocks](/content-blocks.md) documentation.
+
+**Components Set** - this is a collection of Content Blocks and related things: Sub Blocks, Components, Page templates, queries, schemas, and so on. Usually Components Set have an amount of compatible visually and technically parts. See more in [documentation](/component-sets.md).
+
 ### Prerequisites
 
 Before starting, ensure you have rolled out your system and set up your local development environment. See the ["Setting Up the System with CMS-KIT"](https://github.com/focusreactive/cms-kit-sanity/wiki/init_system) tutorial if you haven't done it yet.
 
-You must have at least one Components Set installed in your project. We assume you have the [base](https://github.com/focusreactive/cms-kit-sanity/tree/main/src/sets/tw-base) Set, and all tasks will be based on that set.
+You must have at least one Components Set installed in your project. We assume you have the [tw-base](https://github.com/focusreactive/cms-kit-sanity/tree/main/src/sets/tw-base) Set, and all tasks will be based on that set. If you started your project from the [CMS-KIT-Sanity](https://github.com/focusreactive/cms-kit-sanity) template, you should have a Components Set in your `src/sets/tw-base` folder.
 
 ## Steps to Follow
 
@@ -28,7 +28,7 @@ You must have at least one Components Set installed in your project. We assume y
 
 A Components Set may come with its own dependencies that you need to install separately from the project dependencies.
 
-**Note:** You need to complete this step only if you haven't done it before.
+**Note:** You need to complete this step only once and only if you haven't done it before.
 
 1. Enter your Set folder:
    ```bash
@@ -42,33 +42,49 @@ A Components Set may come with its own dependencies that you need to install sep
 ### 2. Add New Dummy Content Block from a Template
 
 Let's start a new Content Block with the help of a generator. Your `package.json` in the Set root contains a script for that. Launch it with:
+
 ```bash
 pnpm run add:cblock
 ```
-It will ask you to input the name for your content block and the folder where it will be located.
+
+It will ask you to input the name for your content block and the folder where it will be located. Give it a solid reasonable name in **PascalCase**. I will proudly name it as "NewBlock" to use in this tutorial.
 
 #### Image 1: Add Content Block CLI
+
 ![Add Content Block CLI](img/add_cblock_generator_cli.png)
 
 After the script is finished, start the NextJS Dev server from the project root:
+
 ```bash
 pnpm run dev
 ```
+
 Open the landing pages list in your Sanity Studio locally at [http://localhost:3000/admin/structure/landing](http://localhost:3000/admin/structure/landing). Create a new page where we will work with our new content block. Set the title to "Testing page" and the slug to "test".
 
 Find the `content` field on the testing page and press the "+ Add Template..." button. A panel with all available content blocks and their templates will appear on the right. Scroll to find the newly created block.
 
 #### Image 2: New Block in Template List
+
 ![New Block in Template List](img/add_cblock_block_in_list.png)
+
+>  **troubleshooting:**
+>
+> Due to NextJS caching specifics and a way of how initial data collected in Sanity Studio. You might don't see the added Content block in the templates list immediately. Don't panic and do the following steps:
+> 1 restart the dev server `pnpm run dev`
+> 2 open Sanity Studio from its main page http://localhost:3000/admin/structure
+> 3 open the document and the templates panel
+> if doesn't help, do `pnpm run build && pnpm start` and repeat steps 2-3
 
 Add this block to your page by pressing the "Append to content fields" button. The block will appear in the list in your page editor with demo content.
 
 #### Image 3: New Block in Page Editor
+
 ![New Block in Page Editor](img/add_cblock_page_with_block.png)
 
 Let's dive into the details about what was added to our project by the generator and how we can work with it.
 
 #### Image 4: Code Changes
+
 ![Code Changes](img/add_cblock_changes.png)
 
 #### 2.1 React Component
@@ -127,6 +143,7 @@ Let's go through the major steps of creating a new content block and get familia
 Take a look at this block: [Flowbite Marketing Portfolio](https://flowbite.com/blocks/marketing/portfolio/). It has everything we need for our exercise.
 
 #### Image 5: Flowbite Marketing Portfolio Block
+
 ![Flowbite Marketing Portfolio Block](img/add_cblock_flowbite_block.png)
 
 #### 3.1 Add React Components
@@ -266,9 +283,10 @@ export default withCMS({ sa })(NewBlock);
 
 </details>
 
-After inserting this code into our `Component.tsx` file, we can open the `/test` page in the browser to see the result.
+After inserting this code into our `Component.tsx` file, we can open the `/test` page in the browser to see the result. Don't forget to update your Tailwind config with values that can be found on a tab next to the "HTML" one in the component section on Flowbite page. Put it into your `tailwind.config.ts` in the project root.
 
 #### Image 6: React Component Rendered
+
 ![React Component Rendered](img/add_cblock_react_component.png)
 
 While this looks great, all content is still hardcoded in the component's file, so we can't edit it in the CMS. Let's fix this in the next step.
@@ -366,6 +384,7 @@ export default [newBlock, simpleCard];
 Open the page where we have added this Content Block in Sanity Studio and open that block for editing. You will see errors and warnings about the current content. This is fine—Sanity is notifying us that the existing object in the dataset doesn't match the new schema. We are here to fix this. Remove all unnecessary values using the provided buttons or manually. Now let's fill the block with the content we need. You can grab values just from the `defaultProps` object in your component code. Don't forget to create three cards and fill in their values.
 
 #### Image 7: Filling Content in Sanity Studio
+
 ![Filling Content in Sanity Studio](img/add_cblock_filling_content.png)
 
 Now we have content in the CMS, but our component still shows hardcoded values. Let's change this.
@@ -375,6 +394,7 @@ Now we have content in the CMS, but our component still shows hardcoded values. 
 Let's switch to data coming from the CMS. We can use props passing to the component.
 
 #### Image 8: Component Changes for CMS Data
+
 ![Component Changes for CMS Data](img/add_cblock_component_change.png)
 
 Update the component as shown above. Note that we haven't touched the adapter function yet.
@@ -419,13 +439,14 @@ or
 
 You probably noticed that in certain cases, our component throws an error when the `cards` prop isn't passed into it. This could happen when you're working with content in the CMS and haven't created any cards yet. While we can handle it inside a component, and this should be considered a good practice when working with a cloud database, I'd
 
- like to show how to solve this on the adapter function level.
+like to show how to solve this on the adapter function level.
 
 #### 3.4 Update Template
 
 Now let's update the template with our new content so it will look exactly the same on the panel. Open this content block in Sanity Studio. Open the "Current Value" dialog window.
 
 #### Image 9: Grabbing Current Content Value
+
 ![Grabbing Current Content Value](img/add_cblock_grab_content.png)
 
 Copy the JSON with the current block content and paste it into `templates/sa-mock-default.json`. As you save it, you will see the template in the panel in the CMS, and it's available for adding to a page with that saved content.
@@ -449,12 +470,13 @@ const newBlockDefault: SanityTemplate = {
 ### 4. Test the Created Block
 
 Build the app:
+
 ```bash
 pnpm run build && pnpm start
 ```
 
 Open the Sanity Studio and add the new version of the component to the page. You should now see the updated component with dynamic content from the CMS.
 
----
+## Summary
 
 With these steps completed, you should have a fully functional Content Block integrated into your CMS-KIT project. Happy coding!

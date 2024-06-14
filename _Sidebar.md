@@ -1,29 +1,15 @@
-[Overview](/Overview.md)
+### Getting started
 
-[Getting started](/Getting-started.md)
+1. [How to start the project](/tutorials/init_system.md)
+2. [Add new Content Block](/tutorials/add_cblock.md)
 
-Why CMS-KIT-SANITY
+### Documentation
 
-Boilerplate
+3. [Content Blocks](/content-blocks.md)
+4. [Components Sets](/component-sets.md)
 
-[Content Blocks](/content-blocks.md)
+### Related links
 
-Creating Components
-
-
-***
-
-Live Preview
-
-Visual Editing
-
-Templates Rendering
-
-***
-
-Storyblok
-
-Directus
-
-Contentful
-
+- [Home Page](https://focusreactive.com/cms-kit-focusreactive/)
+- [Github repo](https://github.com/focusreactive/cms-kit-sanity)
+- [Blog post](https://focusreactive.com/cms-kit-sanity-intro/)
