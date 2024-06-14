@@ -49,7 +49,7 @@ pnpm run add:cblock
 
 It will ask you to input the name for your content block and the folder where it will be located. Give it a solid, reasonable name in **PascalCase**. I will proudly name it "NewBlock" to use in this tutorial.
 
-#### Image 1: Add Content Block CLI
+_Add Content Block CLI (Image 1)_
 
 ![Add Content Block CLI](img/add_cblock_generator_cli.png)
 
@@ -63,7 +63,7 @@ Open the landing pages list in your Sanity Studio locally at [http://localhost:3
 
 Find the `content` field on the testing page and press the "+ Add Template..." button. A panel with all available content blocks and their templates will appear on the right. Scroll to find the newly created block.
 
-#### Image 2: New Block in Template List
+_New Block in Template List (Image 2)_
 
 ![New Block in Template List](img/add_cblock_block_in_list.png)
 
@@ -78,13 +78,13 @@ Find the `content` field on the testing page and press the "+ Add Template..." b
 
 Add this block to your page by pressing the "Append to content fields" button. The block will appear in the list in your page editor with demo content.
 
-#### Image 3: New Block in Page Editor
+_New Block in Page Editor (Image 3)_
 
 ![New Block in Page Editor](img/add_cblock_page_with_block.png)
 
 Let's dive into the details about what was added to our project by the generator and how we can work with it.
 
-#### Image 4: Code Changes
+_Code Changes (Image 4)_
 
 ![Code Changes](img/add_cblock_changes.png)
 
@@ -131,7 +131,9 @@ Templates are predefined content examples for your Content Block. You must have 
 
 Open the `sa-templates.ts` file. You will find two important things here: the template definition object of the `SanityTemplate` type, where you give a name, title, and category to a template, and the `newBlockDefaultJSON` JSON file that contains the actual data of the initial content. We export templates in a similar way to schemas.
 
-You are encouraged to create multiple templates for each Content Block. Have your Content Block with different theme appearances, layouts, or subcomponents? Create a template for each edge case and show all possible use cases you're providing. Finally, Content Creators can only see the titles and appearances of different blocks and have no idea about the name of the React component rendering it—this is not within their responsibility scope.
+You are encouraged to create multiple templates for each Content Block. Have your Content Block with different theme appearances, layouts, or subcomponents? Create a template for each edge case and show all possible use cases you're providing. Finally, Content Creators can only see the titles and appearances of different blocks and have no idea about the name of the React component rendering it—this is not
+
+within their responsibility scope.
 
 We keep JSON files with templates in a separate `templates` folder, but you can follow your preferred approach in organizing your code.
 
@@ -143,7 +145,7 @@ Let's go through the major steps of creating a new content block and get familia
 
 Take a look at this block: [Flowbite Marketing Portfolio](https://flowbite.com/blocks/marketing/portfolio/). It has everything we need for our exercise.
 
-#### Image 5: Flowbite Marketing Portfolio Block
+_Flowbite Marketing Portfolio Block (Image 5)_
 
 ![Flowbite Marketing Portfolio Block](img/add_cblock_flowbite_block.png)
 
@@ -284,7 +286,7 @@ export default withCMS({ sa })(NewBlock);
 
 After inserting this code into our `Component.tsx` file, we can open the `/test` page in the browser to see the result. Don't forget to update your Tailwind config with values that can be found on a tab next to the "HTML" one in the component section on Flowbite page. Put it into your `tailwind.config.ts` in the project root.
 
-#### Image 6: React Component Rendered
+_React Component Rendered (Image 6)_
 
 ![React Component Rendered](img/add_cblock_react_component.png)
 
@@ -382,47 +384,25 @@ export default [newBlock, simpleCard];
 
 Open the page where we have added this Content Block in Sanity Studio and open that block for editing. You will see errors and warnings about the current content. This is fine—Sanity is notifying us that the existing object in the dataset doesn't match the new schema. We are here to fix this. Remove all unnecessary values using the provided buttons or manually. Now let's fill the block with the content we need. You can grab values just from the `defaultProps` object in your component code. Don't forget to create three cards and fill in their values.
 
-#### Image 7: Filling Content in Sanity Studio
+_Filling Content in Sanity Studio (Image 7)_
 
-![Filling Content in Sanity Studio](img/add_cblock_filling_content.png)
+![Filling Content in Sanity Studio](
+
+img/add_cblock_filling_content.png)
 
 Now we have content in the CMS, but our component still shows hardcoded values. Let's change this.
 
 #### 3.3 Pass Content into Content Block Through Adapter Function
 
-Let's switch to data coming from the CMS. We
+Let's switch to data coming from the CMS. We can use props passing to the component.
 
-can use props passing to the component.
-
-#### Image 8: Component Changes for CMS Data
+_Component Changes for CMS Data (Image 8)_
 
 ![Component Changes for CMS Data](img/add_cblock_component_change.png)
 
-Update the component as shown above. Note that we haven't touched the adapter function yet.
+Update the component as shown above. Note that we don't need to touch the adapter function as it's already do what we need.
 
-Let's look at our adapter function:
-
-```ts
-export const sa: AdapterFn = (cmsProps: SaProps) => {
-  return {
-    key: getCmsKey(cmsProps),
-    ...cmsProps,
-  };
-};
-```
-
-As we can see, it simply passes all the data through itself and adds an additional property, `key`. We need to specify `key` props for components in arrays so React can better handle them. The common practice when working with a Headless CMS is to use the document ID or object Key parameters for `key` props. In Sanity, objects have a `_key` tech field, which matches our needs. So we could do it like this:
-
-```ts
-return {
-  key: cmsProps._key,
-  ...cmsProps,
-};
-```
-
-but we utilize a convenient helper function that knows all CMS formats and can help us extract the value we need.
-
-Now we can spot a problem—inside our Content Block, we also have an array of cards, and now we use array indexes for keys. Our perfectionism demands that we immediately switch to best practices and also use keys from the CMS for this. Technically we could do it like this:
+Now we can spot an issue in our Content Block. We have an array of cards, and now we use array indexes for keys. Our perfectionism demands that we immediately switch to best practices which encourage to use `ID` or `keys` values from the CMS for this. Technically we could solve it like this:
 
 ```ts
 {
@@ -430,7 +410,7 @@ Now we can spot a problem—inside our Content Block, we also have an array of c
 }
 ```
 
-or
+But we can use a convenient helper function `getCmsKey(contentObject)`. It remembers how to extract keys from any CMS.
 
 ```ts
 {
@@ -438,13 +418,12 @@ or
 }
 ```
 
-You probably noticed that in certain cases, our component throws an error when the `cards` prop isn't passed into it. This could happen when you're working with content in the CMS and haven't created any cards yet. While we can handle it inside a component, and this should be considered a good practice when working with a cloud database, I'd like to show how to solve this on the adapter function level.
 
 #### 3.4 Update Template
 
 Now let's update the template with our new content so it will look exactly the same on the panel. Open this content block in Sanity Studio. Open the "Current Value" dialog window.
 
-#### Image 9: Grabbing Current Content Value
+_Grabbing Current Content Value (Image 9)_
 
 ![Grabbing Current Content Value](img/add_cblock_grab_content.png)
 
@@ -454,7 +433,7 @@ In `sa-templates.ts`, we can adjust the title and other details of the template.
 
 ```ts
 const newBlockDefault: SanityTemplate = {
-  name: 'newBlock',
+  name: 'New Portfolio Block',
   type: newBlock.name,
   namespace: namespace.name,
   title: 'Portfolio',
