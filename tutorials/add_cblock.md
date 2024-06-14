@@ -12,9 +12,9 @@ Approximately 20 minutes
 
 ### Good to know
 
-**Content Block** - this is a piece of your project representing a modular unit having the following major attributes: UI, React Component, CMS Schema, Content example. Content blocks are available in CMS for Content Creators, and they can put them into a page, and edit content a specific Content Block entry. In the project code, Content Blocks are represented by React components where CMS content is passed via props. Typically Content Blocks has an full width rectangle shape UI on a page, with logically tied content, and visually separated from other Content Blocks. They are kind of "lego" modules used for building an entire landing page. See mode details in [Content Blocks](/content-blocks.md) documentation.
+**Content Block** - this is a piece of your project representing a modular unit having the following major attributes: UI, React Component, CMS Schema, Content example. Content blocks are available in CMS for Content Creators, and they can put them into a page, and edit content a specific Content Block entry. In the project code, Content Blocks are represented by React components where CMS content is passed via props. Typically Content Blocks has an full width rectangle shape UI on a page, with logically tied content, and visually separated from other Content Blocks. They are kind of "lego" modules used for building an entire landing page. See mode details in [Content Blocks](content-blocks) documentation.
 
-**Components Set** - this is a collection of Content Blocks and related things: Sub Blocks, Components, Page templates, queries, schemas, and so on. Usually Components Set have an amount of compatible visually and technically parts. See more in [documentation](/component-sets.md).
+**Components Set** - this is a collection of Content Blocks and related things: Sub Blocks, Components, Page templates, queries, schemas, and so on. Usually Components Set have an amount of compatible visually and technically parts. See more in [documentation](component-sets).
 
 ### Prerequisites
 
