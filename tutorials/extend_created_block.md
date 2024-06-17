@@ -4,7 +4,12 @@ In this tutorial we will solve typical cases on developing Content Blocks. // TO
 
 ### Expected Outcome
 
-We will add formatted text. Clean a value. Add an image and another type of cards.
+We will learn about Content Blocks development and add some improvements to our component:
+
+- Formatted text
+- Images
+- Resolve referred values
+- Clean content from steganography additions
 
 ### Estimated Time to Complete
 
@@ -182,12 +187,11 @@ const SimpleCard: React.FC<SimpleCardProps> = ({
   logo,
   description,
   link,
-  badgeColor,
 }) => {
   return (
     <div className="space-y-4">
       <span
-        className={`text-white text-xs font-medium inline-flex items-center px-2.5 py-0.5 rounded bg-${badgeColor}`}
+        className={`text-white text-xs font-medium inline-flex items-center px-2.5 py-0.5 rounded`}
       >
         {company}
       </span>
@@ -265,4 +269,62 @@ Finally your component should look like this on a page:
 
 ### 3. Passing cleared value
 
+Let's say we want to specify colors for link badges on cards. On a real project the recommended way would be to provide a dropdown with a limited approved by design named colors which should match Tailwind settings. But for goals we discovering in this tutorial adding a simple string value would be enough. Let's use it to keep any CSS compatible color value and insert it via style attribute.
 
+Add a `badgeColor` field to `simpleCard` schema in `sa-schema.ts`:
+
+```ts
+df({
+  name: 'badgeColor',
+  type: 'string',
+  title: 'Badge Color',
+}),
+```
+
+Add `style` attribute to an `<a>` tag in `<SimpleCard>` in `Component.tsx`:
+
+```tsx
+<a
+  style={badgeColor ? { backgroundColor: badgeColor } : undefined}
+  href={link}
+  title=""
+  className="text-white bg-primary-700 justify-center hover:bg-primary-800 inline-flex items-center focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
+  role="button"
+>
+  View case study
+  <ArrowIcon />
+</a>
+```
+
+Then open Sanity Studio and add some values to new fields and update the `/test` page. You will notice that nothing is changed. But let's inspect our components with Chrome dev tools.
+
+![alt text](img/extend_block_inspect_style.png)
+
+We're actually passing the value into style. But what's the strange addition added to our original value? Nothing unexpected - this values are added to any content field by Sanity when "Visual editing" feature is enabled. This way when you click on an element inside a Presentation tool Sanity Studio knows what field should be opened in the editor form.
+
+That's fine when such fields are passed as content - browser just ignores them. But there some cases, like this one when it can break our logic.
+
+Let's fix this. Open `sa-adapters.ts` and edit `saSimpleCard` this way:
+
+```ts
+import { vercelStegaSplit } from '@vercel/stega';
+
+// ...
+
+export const saSimpleCard: AdapterFn = (cmsProps) => {
+  return {
+    key: getCmsKey(cmsProps),
+    ...cmsProps,
+    badgeColor:
+      cmsProps.badgeColor && vercelStegaSplit(cmsProps.badgeColor).cleaned,
+  };
+};
+```
+
+Here we use `vercelStegaSplit` which is convenient tool for working with such steganography values. As we cleaned the passing value - our colors start to apply to badges as we expected.
+
+![alt text](img/extend_block_colored_badges.png)
+
+## Summary
+
+// TODO: write short summary
