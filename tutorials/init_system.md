@@ -22,7 +22,7 @@ Before starting, ensure you have the following:
 
 - Registered and logged in to your [GitHub](https://github.com/), [Vercel](https://vercel.com/), and [Sanity](https://www.sanity.io/) accounts.
 - [Vercel app](https://github.com/apps/vercel) should be installed in your Github account or for your Github org where you plan to host your project
-- In Sanity you have to [create](https://www.sanity.io/manage/create-new-team) at least one org to use it for keeping your projects (it's free and you don't need to fill the credit card fields)
+- In Sanity you have to [create](https://www.sanity.io/manage/create-new-team) at least one org to use it for keeping your projects (it's free and you don't need to fill the credit card fields). You must have admin permission in an org. If you are invited to an org it's usually means that you don't have admin roles there and such orgs can't be used.
 - Basic knowledge of web development and a suitable development environment.
 
 All services offer free plans sufficient for the initial setup.
@@ -61,7 +61,7 @@ MAX_NUMBER_OF_PROJECTS=7
 REPO_PROD_BRANCH=main
 ```
 
-Open the "Actions" menu in the toolbar of your repository. Wait a few seconds until both steps are finished (green checkboxes indicate that the step is completed). Once done, you are ready to clone this project to your machine and start the rollout process.
+Open the "Actions" menu in the toolbar of your repository. Wait until the action is being completed. You can click on it and see a sequence of two steps, running on CI. In a few seconds both steps will be finished (green checkboxes indicate that the step is completed). Once done, you are ready to clone this project to your machine and start the rollout process.
 
 ### 2. Clone the Project to Your Local Development Environment
 
@@ -71,11 +71,18 @@ Retrieve the repository remote URL from the "< > Code" dropdown and `git clone` 
 
 Run `pnpm run rollout` in your terminal to start the CLI tool, which will guide you through the system initialization process. Follow the instructions and answer the questions carefully. The rollout process includes several steps, beginning with entering your credentials to populate the `.env` file in your project root.
 
+> **Important**
+>
+> The `rollout` script provides detailed instructions for each step. Make sure to read them carefully to avoid any unnecessary actions.
+
+
 _Rollout CLI (Image 4)_
 
 ![Rollout CLI](img/init_system_rollout_cli.png)
 
 The tool will prompt you to create authentication tokens for Vercel and Sanity. Refer to the terminal instructions for details. If you need to restart the process, the tool will detect existing tokens in your `.env` file and offer to use them or allow you to input new ones.
+
+**Note:** Get Sanity token from `Auth token` field in `sanity debug --secrets` output.
 
 > **troubleshooting:**
 >
