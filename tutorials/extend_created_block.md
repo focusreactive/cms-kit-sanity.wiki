@@ -1,1 +1,268 @@
 # Extend Created Block
+
+In this tutorial we will solve typical cases on developing Content Blocks. // TODO: @me. add more details
+
+### Expected Outcome
+
+We will add formatted text. Clean a value. Add an image and another type of cards.
+
+### Estimated Time to Complete
+
+Approximately 20 minutes
+
+### Prerequisites
+
+We will start from the moment at which we finished the previous [Adding a New Content Block](add_cblock) tutorial. So you need a "NewBlock" folder with created Content Block.
+
+## Steps to Follow
+
+### 1. Switch description to a Formatted text
+
+Let's imagine one day Content Creators ask us about ability to add bold text into description and also it would be nice to have to insert a couple of links there. We realize that now we want use formatted text format for description.
+
+![alt text](img/extend_block_formatted_description.png)
+
+We can do it in a few simple steps.
+
+Change the field type for `description` to a special helper type:
+
+```ts
+    df({
+      name: 'description',
+      type: customRichText.name,
+      title: 'Description',
+    }),
+```
+
+It will apply formatted text type to that field. Note that in Sanity Studio you will see an error about the field format. Just reset the value and put some text into a new field editor. You can grab this copy for testing:
+
+> **Crafted with skill and care to help our clients grow their business!** Our team is dedicated to delivering exceptional results tailored to meet the unique needs of each client. _From bespoke website designs to innovative management systems_, we ensure every project is handled with the utmost professionalism and attention to detail.
+>
+> Explore our [case studies](#) to see how we’ve transformed businesses with our cutting-edge solutions. Discover why leading companies like [Sanity](#) and [Shopify](#) trust us to elevate their digital presence.
+
+Next we have to render this formatted text in our component. We will do it with `GenericRichText` helper component:
+
+```ts
+const NewBlock: React.FC<PortfolioBlockProps> = ({
+  title,
+  description,
+  cards,
+}) => {
+  return (
+    <section className="bg-white dark:bg-gray-900 antialiased">
+      <div className="max-w-screen-xl px-4 py-8 mx-auto lg:px-6 sm:py-16 lg:py-24">
+        <div className="max-w-2xl mx-auto text-center">
+          <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+            {title}
+          </h2>
+          // Render formatted text with Helper component
+          <GenericRichText
+            value={description}
+            components={richTextComponents}
+          />
+        </div>
+        <div className="grid grid-cols-1 mt-12 text-center sm:mt-16 gap-x-20 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {cards.map((card) => (
+            <SimpleCardCMS key={getCmsKey(card)} {...card} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+```
+
+To render all elements properly we're passing a `richTextComponents` with a map of elements rendering functions. Update the classname prop for `<p>` element:
+
+```ts
+const richTextComponents = {
+  block: {
+    h2: ({ children }: { children: React.ReactElement }) => (
+      <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        {children}
+      </h2>
+    ),
+    normal: ({ children }: { children: React.ReactElement }) => (
+      <p className="mt-4 text-base font-normal text-gray-500 sm:text-xl dark:text-gray-400">
+        {children}
+      </p>
+    ),
+  },
+};
+```
+
+If you now update the `/test` page you will the the formatted text with two paragraphs. But our links are not visible and we should add a separate style for them. Let's add additional styles for links markup:
+
+```ts
+const richTextComponents = {
+  block: {
+    h2: ({ children }: { children: React.ReactElement }) => (
+      <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        {children}
+      </h2>
+    ),
+    normal: ({ children }: { children: React.ReactElement }) => (
+      <p className="mt-4 text-base font-normal text-gray-500 sm:text-xl dark:text-gray-400">
+        {children}
+      </p>
+    ),
+  },
+  marks: {
+    link: ({
+      value,
+      children,
+    }: {
+      children: React.ReactElement;
+      value: { href: string };
+    }) => (
+      <a
+        href={value?.href}
+        className="text-blue-500 sm:text-xl dark:text-blue-400"
+      >
+        {children}
+      </a>
+    ),
+  },
+};
+```
+
+#### 1.1 Extending formatting
+
+You might want to specify styles for other elements. For [example](https://github.com/portabletext/react-portabletext?tab=readme-ov-file#listitem) add bullet points and numbered lists. Follow React Portable Text [docs](https://github.com/portabletext/react-portabletext) for a full list of customizations.
+
+### 2. Add Image
+
+Another challenge could happen when we asked to add logo images to portfolio cards. Let's do this starting with schema updating again. Use `imageWithMetadata` helper for that.
+
+```ts
+export const simpleCard = defineComponentType(({ df }) => ({
+  name: 'simpleCard',
+  type: 'object',
+  title: 'Simple Card',
+  fields: [
+    df({
+      name: 'company',
+      type: 'string',
+      title: 'Company',
+    }),
+    df({
+      name: 'title',
+      type: 'string',
+      title: 'Title',
+    }),
+    df({
+      name: 'logo',
+      type: imageWithMetadata.name,
+      title: 'Company Logo',
+    }),
+    df({
+      name: 'description',
+      type: 'text',
+      title: 'Description',
+    }),
+    df({
+      name: 'link',
+      type: 'url',
+      title: 'Link',
+    }),
+  ],
+}));
+```
+
+Now we can add images into card objects. Note that you can specify images' alt and other other attributes.
+
+![alt text](img/extend_block_edit_alt.png)
+
+In order to render the image we also use the helper component `SmartImage`
+
+```ts
+const SimpleCard: React.FC<SimpleCardProps> = ({
+  company,
+  title,
+  logo,
+  description,
+  link,
+  badgeColor,
+}) => {
+  return (
+    <div className="space-y-4">
+      <span
+        className={`text-white text-xs font-medium inline-flex items-center px-2.5 py-0.5 rounded bg-${badgeColor}`}
+      >
+        {company}
+      </span>
+      <h3 className="text-2xl font-bold leading-tight text-gray-900 dark:text-white">
+        {title}
+      </h3>
+      <SmartImage imageWithMetadata={logo} className="m-auto w-16" />
+      <p className="text-lg font-normal text-gray-500 dark:text-gray-400">
+        {description}
+      </p>
+      <a
+        href={link}
+        title=""
+        className="text-white bg-primary-700 justify-center hover:bg-primary-800 inline-flex items-center focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
+        role="button"
+      >
+        View case study
+        <ArrowIcon />
+      </a>
+    </div>
+  );
+};
+```
+
+Switch to the Sanity studio and add logo images by your choice. When you finish - switch to the page in browser and check it. We still don't see images. If we check the props in React Dev Tools we will see that we're getting `logo` props but it contains the reference to our image objects. We need to get image information from that objects. That's why we need to resolve references when we're fetching information from CMS.
+
+![alt text](img/extend_block_check_devtools.png)
+
+I highlighted the things you need to pay attention to.
+
+Open `src/sets/tw-base/pages/landing/sa/landingPageQuery.ts` file and find the query we use for fetching data. See how you use conditional statements to specify a query for certain Content Block Types. Insert this query to resolve image assets:
+
+```groq
+_type == 'tw-base.newBlock' => {
+  ...,
+  cards[]{
+    ...,
+    logo{
+      ...,
+      'imageAsset': asset->{
+          'src': url,
+          'width': metadata.dimensions.width,
+          'height': metadata.dimensions.height,
+          'alt': altText,
+        }
+    }
+  }
+},
+```
+
+Note how we use `asset->` syntax for resoling referred objects and specify fields that we need. As we added this we can note, that now `logo` props containing the object with `imageAsset` field which is required for `<SmartImage>`:
+
+```json
+{
+  "changed": true,
+  "_type": "glob.imageWithMetadata",
+  "asset": {
+    "_ref": "image-9c864badcd97622d5a9135e3adf80c47756003e2-364x364-png",
+    "_type": "reference"
+  },
+  "imageAsset": {
+    "src": "https://cdn.sanity.io/images/2920fhf7/production/9c864badcd97622d5a9135e3adf80c47756003e2-364x364.png",
+    "width": 364,
+    "height": 364,
+    "alt": "Logo​​​​‌‌"
+  }
+}
+```
+
+At the same time we still have an `asset` with `_ref` containing image asset ID in props.
+
+Finally your component should look like this on a page:
+
+![alt text](img/extend_block_with_images.png)
+
+### 3. Passing cleared value
+
+
