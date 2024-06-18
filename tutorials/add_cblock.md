@@ -386,9 +386,7 @@ Open the page where we have added this Content Block in Sanity Studio and open t
 
 _Filling Content in Sanity Studio (Image 7)_
 
-![Filling Content in Sanity Studio](
-
-img/add_cblock_filling_content.png)
+![Filling Content in Sanity Studio](img/add_cblock_filling_content.png)
 
 Now we have content in the CMS, but our component still shows hardcoded values. Let's change this.
 
