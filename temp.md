@@ -1,1 +1,0 @@
-![Sanity project settings](tutorials/init_system_sanity_settings.png)

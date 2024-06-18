@@ -1,8 +1,10 @@
 ### Tutorials
 
 - [Demo setup](demo-setup)
-- [Auto rollout](./init_system.md)
+- [Auto rollout](init_system)
 - [Manual setup](manual-setup)
+- [Adding Content Blocks](add_cblock)
+- [Extending Content Blocks](extend_created_block)
 
 ### Documentation
 

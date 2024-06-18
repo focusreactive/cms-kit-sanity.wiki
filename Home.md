@@ -8,6 +8,8 @@ CMS-KIT is a comprehensive foundation for rapidly starting and quickly developin
 - **Components Set**: A bright and modern starter kit covering all major areas of UI for modern web apps. This incredibly useful kit is located right in your project, allowing for fast prototyping, modification, extension, and further development based on your personal brand and design solutions.
 - **Project Structure and Development Guidelines**: Everything necessary for scaling and adding new features, encouraging efficient development.
 
+![alt text](img/home_pyramid-backbone.png)
+
 ## For Whom?
 
 - **Developers**: Quickly start the project in minutes and expedite component development.
@@ -32,8 +34,13 @@ This project is the first integration of CMS-KIT with a specific Headless CMS.
 There are three different ways to start and set up the project:
 
 - For **non-tech roles**: [Demo setup](demo-setup) - approximately 1 minute to get started. Ideal for non-tech people or those who just want a quick look and feel of CMS-KIT-Sanity. It provides a personal setup under FocusReactive orgs. Starting this way, you can switch later to a full-featured system setup. See details in the [documentation](demo-setup).
-- For **developers**: [Auto rollout](./init_system.md) - approximately 10 minutes to complete. The recommended way, using the `rollout` script to create and configure projects in a semi-automatic mode, following CLI prompts and guides.
+- For **developers**: [Auto rollout](init_system) - approximately 10 minutes to complete. The recommended way, using the `rollout` script to create and configure projects in a semi-automatic mode, following CLI prompts and guides.
 - For **experienced developers**: [Manual setup](manual-setup) - approximately 30 minutes to complete. Follow this guide if you prefer full control and understanding of your system. Good for experienced engineers.
+
+## Guides
+
+- [Adding Content Blocks](add_cblock)
+- [Extending Content Blocks](extend_created_block)
 
 ## Documentation
 
