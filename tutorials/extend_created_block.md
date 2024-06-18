@@ -366,55 +366,42 @@ now you can see templates selector button and use it to browse through available
 now we getting new field `subcomponents` in our component. let's use `renderSanityComponent` helper to render them:
 
 ```ts
-type SimpleCardProps = {
-  company: string;
+type PortfolioBlockProps = ContentBlockGeneric & {
   title: string;
-  logo: object;
   description: string;
-  link: string;
-  badgeColor: string;
+  cards: SimpleCardProps[];
   subcomponents: Array<object>;
   renderSanityComponent: (options: object) => any;
 };
 
-const SimpleCard: React.FC<SimpleCardProps> = ({
-  company,
+const NewBlock: React.FC<PortfolioBlockProps> = ({
   title,
-  logo,
   description,
-  link,
-  badgeColor,
+  cards,
   subcomponents,
-  // get this helper from props
   renderSanityComponent,
 }) => {
   return (
-    <div className="space-y-4">
-      <span
-        className={`text-white text-xs font-medium inline-flex items-center px-2.5 py-0.5 rounded`}
-      >
-        {company}
-      </span>
-      <h3 className="text-2xl font-bold leading-tight text-gray-900 dark:text-white">
-        {title}
-      </h3>
-      <SmartImage imageWithMetadata={logo} className="m-auto w-16" />
-      <p className="text-lg font-normal text-gray-500 dark:text-gray-400">
-        {description}
-      </p>
-      // use this helper to render our array of subcomponents
-      <div>{subcomponents.map(renderSanityComponent({}))}</div>
-      <a
-        style={badgeColor ? { backgroundColor: badgeColor } : undefined}
-        href={link}
-        title=""
-        className="text-white bg-primary-700 justify-center hover:bg-primary-800 inline-flex items-center focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
-        role="button"
-      >
-        View case study
-        <ArrowIcon />
-      </a>
-    </div>
+    <section className="bg-white dark:bg-gray-900 antialiased">
+      <div className="max-w-screen-xl px-4 py-8 mx-auto lg:px-6 sm:py-16 lg:py-24">
+        <div className="max-w-2xl mx-auto text-center">
+          <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-4xl dark:text-white">
+            {title}
+          </h2>
+          <GenericRichText
+            value={description}
+            components={richTextComponents}
+          />
+        </div>
+
+        <div>{subcomponents.map(renderSanityComponent({}))}</div>
+        <div className="grid grid-cols-1 mt-12 text-center sm:mt-16 gap-x-20 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {cards.map((card) => (
+            <SimpleCardCMS key={getCmsKey(card)} {...card} />
+          ))}
+        </div>
+      </div>
+    </section>
   );
 };
 ```
