@@ -13,7 +13,7 @@ We will learn about Content Blocks development and add some improvements to our 
 
 ### Estimated Time to Complete
 
-Approximately 20 minutes
+Approximately 40 minutes
 
 ### Prerequisites
 

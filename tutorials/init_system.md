@@ -1,6 +1,9 @@
 # Setting Up the System with CMS-KIT
 
-Welcome to the first tutorial! In this guide, you will learn how to set up the initial system.
+Welcome to the first tutorial! In this guide, you will learn how to set up the initial system. This is the recommended way to start for developers who need to quickly rollout their projects. Beside this there're two alternative ways to start the project:
+
+- [Demo setup](demo-setup) - approx 1 minute to get. This one is good for non-tech people or for those who just want to quickly get look and feel of CMS-KIT-Sanity. It provides a personal setup but under FocusReactive orgs. Nevertheless staring this way you can switch later to a full-featured system setup. See details in the [documentation](demo-setup).
+- [Manual setup](manual-setup) - approx 40 minutes to complete. Follow this guide if you prefer a full control and understanding of your system. Good for experienced engineers.
 
 ### Expected Outcome
 
@@ -14,7 +17,7 @@ From this point forward, you will have complete ownership of all projects and ac
 
 ### Estimated Time to Complete
 
-Approximately 5 minutes
+Approximately 10 minutes
 
 ### Prerequisites
 
@@ -36,9 +39,9 @@ Let's go through these steps in order to make sure your have required accounts a
 
 Please login or register into the following services:
 
-- [] [GitHub](https://github.com/)
-- [] [Vercel](https://vercel.com/)
-- [] [Sanity](https://www.sanity.io/)
+- [ ] [GitHub](https://github.com/)
+- [ ] [Vercel](https://vercel.com/)
+- [ ] [Sanity](https://www.sanity.io/)
 
 As you done. Let's check some settings that we will need on the next steps.
 
