@@ -35,5 +35,34 @@ There three different ways to start and setup the project. We assume the followi
 - For **developers**: [Auto rollout](./init_system.md) - approx 10 minutes to complete. The recommended way where you're using the `rollout` script to create and configure projects in semi-automatic mode, following CLI prompts and guides.
 - For **experienced developers**: [Manual setup](manual-setup) - approx 30 minutes to complete. Follow this guide if you prefer a full control and understanding of your system. Good for experienced engineers.
 
+## Documentation
 
+- [Components Set](component-sets)
+- [Content Block](content-blocks)
 
+## Related resources
+
+**GitHub Repositories**
+
+- https://github.com/focusreactive/cms-kit - CMS-KIT Core
+- https://github.com/focusreactive/cms-kit-sanity - CMS-KIT-Sanity starting template
+
+**NPM Packages**
+
+- [@focus-reactive/cms-kit](https://www.npmjs.com/package/@focus-reactive/cms-kit) CMS-KIT core package
+- [@focus-reactive/cms-kit-sanity](https://www.npmjs.com/package/@focus-reactive/cms-kit-sanity) CMS-KIT-Sanity helper package
+
+**Read**
+
+https://focusreactive.com/cms-kit-focusreactive/
+[Blog post](https://focusreactive.com/cms-kit-sanity-intro/)
+
+**Flowbite**
+
+https://flowbite.com/blocks/ - Flowbite blocks library
+https://flowbite.com/pro/ - Flowbite Pro license
+
+**Sanity**
+
+https://www.sanity.com/
+[documentation](https://www.sanity.io/docs)
