@@ -21,14 +21,50 @@ Approximately 5 minutes
 Before starting, ensure you have the following:
 
 - Registered and logged in to your [GitHub](https://github.com/), [Vercel](https://vercel.com/), and [Sanity](https://www.sanity.io/) accounts.
-- [Vercel app](https://github.com/apps/vercel) should be installed in your Github account or for your Github org where you plan to host your project
-- In Sanity you have to [create](https://www.sanity.io/manage/create-new-team) at least one org to use it for keeping your projects (it's free and you don't need to fill the credit card fields). You must have admin permission in an org. If you are invited to an org it's usually means that you don't have admin roles there and such orgs can't be used.
 - Basic knowledge of web development and a suitable development environment.
 
 All services offer free plans sufficient for the initial setup.
 
+On your local machine:
+
 - **Node.js**: Version 20.0 or higher is required. Version 20 is recommended (any minor version)
 - **PNPM**: Version 9 of [PNPM](https://pnpm.io/) is required. Check it with `pnpm i`
+
+### Checklist before starting setup
+
+Let's go through these steps in order to make sure your have required accounts and they are configured properly. You're likely already have everything setup. In this case you don't need to repeat such steps. But please go through all steps of this part to ensure you don't have anything missed.
+
+Please login or register into the following services:
+
+- [] [GitHub](https://github.com/)
+- [] [Vercel](https://vercel.com/)
+- [] [Sanity](https://www.sanity.io/)
+
+As you done. Let's check some settings that we will need on the next steps.
+
+#### 1.1. Connect your Vercel account with your Github account.
+
+Open this page https://vercel.com/account/authentication
+
+![alt text](img/manual_setup_vercel_connect.png)
+
+Click on "Github" button and follow instructions on the page
+
+#### 1.2. Install Vercel App on your Github account
+
+Open https://github.com/apps/vercel
+
+![alt text](img/manual_setup_github_app.png)
+
+Press "Configure" button. Select you personal account or an organization where you going to create the repository for this project. Give access to all repositories or repeat this step after you created a repo to give access only to it.
+
+#### 1.3. Create an organization on Sanity
+
+Open https://www.sanity.io/manage/create-new-team and create a new organization. You don't need to feel bank account fields, you can skip them. Note that you have to have at least one org on Sanity where we will create a project.
+
+![alt text](img/manual_setup_sanity_org.png)
+
+You might already invited to other orgs - check if you have admin permissions there. You wouldn't be able to create a project without them, so create a new one if you don't have it.
 
 ## Steps to Follow
 
@@ -74,7 +110,6 @@ Run `pnpm run rollout` in your terminal to start the CLI tool, which will guide 
 > **Important**
 >
 > The `rollout` script provides detailed instructions for each step. Make sure to read them carefully to avoid any unnecessary actions.
-
 
 _Rollout CLI (Image 4)_
 
