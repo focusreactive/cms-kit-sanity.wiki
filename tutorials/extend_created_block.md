@@ -330,3 +330,91 @@ Here we use `vercelStegaSplit`, which is a convenient tool for working with such
 ## Summary
 
 In this tutorial, we have extended our Content Block to support formatted text, added image support, resolved referred values, and cleaned content from steganography additions. This setup will allow for a more flexible and dynamic content management experience.
+
+## Bonus: Add sub components
+
+1. Add a new field to the main component schema:
+
+```ts
+df({
+   name: 'subcomponents',
+   type: 'array',
+   of: [{ type: badges.name }],
+   title: 'Additional components',
+ }),
+
+```
+
+This will allow us to use badges component on our Content Block. Enable "templates selector" button by adding `TemplateSelector` component on this field
+
+```ts
+df({
+   name: 'subcomponents',
+   type: 'array',
+   of: [{ type: badges.name }],
+   title: 'Additional components',
+   components: {
+     field: TemplateSelector,
+   },
+ }),
+```
+
+now you can see templates selector button and use it to browse through available badges templates.
+
+2. Render badges in our component
+
+now we getting new field `subcomponents` in our component. let's use `renderSanityComponent` helper to render them:
+
+```ts
+type SimpleCardProps = {
+  company: string;
+  title: string;
+  logo: object;
+  description: string;
+  link: string;
+  badgeColor: string;
+  subcomponents: Array<object>;
+  renderSanityComponent: (options: object) => any;
+};
+
+const SimpleCard: React.FC<SimpleCardProps> = ({
+  company,
+  title,
+  logo,
+  description,
+  link,
+  badgeColor,
+  subcomponents,
+  // get this helper from props
+  renderSanityComponent,
+}) => {
+  return (
+    <div className="space-y-4">
+      <span
+        className={`text-white text-xs font-medium inline-flex items-center px-2.5 py-0.5 rounded`}
+      >
+        {company}
+      </span>
+      <h3 className="text-2xl font-bold leading-tight text-gray-900 dark:text-white">
+        {title}
+      </h3>
+      <SmartImage imageWithMetadata={logo} className="m-auto w-16" />
+      <p className="text-lg font-normal text-gray-500 dark:text-gray-400">
+        {description}
+      </p>
+      // use this helper to render our array of subcomponents
+      <div>{subcomponents.map(renderSanityComponent({}))}</div>
+      <a
+        style={badgeColor ? { backgroundColor: badgeColor } : undefined}
+        href={link}
+        title=""
+        className="text-white bg-primary-700 justify-center hover:bg-primary-800 inline-flex items-center focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
+        role="button"
+      >
+        View case study
+        <ArrowIcon />
+      </a>
+    </div>
+  );
+};
+```
