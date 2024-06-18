@@ -8,7 +8,7 @@ By the end of this tutorial, you will have created a new Content Block and made 
 
 ### Estimated Time to Complete
 
-Approximately 20 minutes
+Approximately 40 minutes
 
 ### Good to Know
 
