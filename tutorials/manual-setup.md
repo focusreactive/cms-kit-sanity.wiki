@@ -2,7 +2,10 @@
 
 This guide will walk you through the setup steps to prepare production and development environments for your project.
 
-Note: You can perform these steps automatically with our `rollout` script, which is the recommended way to set up the system. See the dedicated [tutorial](init_system) for that.
+Beside this there're two alternative ways to start the project:
+
+- [Auto rollout](./init_system.md) - approx 10 minutes to complete. The recommended way where you're using the `rollout` script to create and configure projects in semi-automatic mode, following CLI prompts and guides.
+- [Demo setup](demo-setup) - approx 1 minute to get. This one is good for non-tech people or for those who just want to quickly get look and feel of CMS-KIT-Sanity. It provides a personal setup but under FocusReactive orgs. Nevertheless staring this way you can switch later to a full-featured system setup. See details in the [documentation](demo-setup).
 
 Here, we will go through the same steps manually. While it's a more time-consuming process, it can give you more control and confidence in the process. This guide is aimed at more experienced developers. In case of issues, it is recommended to read the service documentation or look for community knowledge.
 
@@ -16,7 +19,7 @@ By the end of this tutorial, you will have a production-ready system, assembled 
 
 ### Estimated Time to Complete
 
-Approximately 20 minutes
+Approximately 30 minutes
 
 ### Prerequisites
 

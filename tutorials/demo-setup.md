@@ -1,6 +1,9 @@
 # Demo Setup of CMS-KIT Based Project
 
-This is the quickest and easiest way to try a CMS-KIT based project with Sanity. No tech skills required. You will get access to a production-ready system rolled out personally for you. As you have access to your Sanity Studio, you can act as a Content Creator.
+This is the quickest and easiest way to try a CMS-KIT based project with Sanity. No tech skills required. You will get access to a production-ready system rolled out personally for you. As you have access to your Sanity Studio, you can act as a Content Creator. Beside this there're two alternative ways to start the project:
+
+- [Auto rollout](./init_system.md) - approx 10 minutes to complete. The recommended way where you're using the `rollout` script to create and configure projects in semi-automatic mode, following CLI prompts and guides.
+- [Manual setup](manual-setup) - approx 30 minutes to complete. Follow this guide if you prefer a full control and understanding of your system. Good for experienced engineers.
 
 _Demo Project Home Page (Image 1)_
 
