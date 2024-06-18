@@ -366,20 +366,15 @@ now you can see templates selector button and use it to browse through available
 now we getting new field `subcomponents` in our component. let's use `renderSanityComponent` helper to render them:
 
 ```ts
-type PortfolioBlockProps = ContentBlockGeneric & {
-  title: string;
-  description: string;
-  cards: SimpleCardProps[];
-  subcomponents: Array<object>;
-  renderSanityComponent: (options: object) => any;
-};
+import { renderSanityComponent } from '@focus-reactive/cms-kit-sanity/sanity-next';
+
+// ...
 
 const NewBlock: React.FC<PortfolioBlockProps> = ({
   title,
   description,
   cards,
   subcomponents,
-  renderSanityComponent,
 }) => {
   return (
     <section className="bg-white dark:bg-gray-900 antialiased">
@@ -393,7 +388,6 @@ const NewBlock: React.FC<PortfolioBlockProps> = ({
             components={richTextComponents}
           />
         </div>
-
         <div>{subcomponents.map(renderSanityComponent({}))}</div>
         <div className="grid grid-cols-1 mt-12 text-center sm:mt-16 gap-x-20 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((card) => (
@@ -405,3 +399,5 @@ const NewBlock: React.FC<PortfolioBlockProps> = ({
   );
 };
 ```
+
+This way we just added Sub Block to our Content Block. Sub Blocks are convenient way of sharing reusable functionality through the project. We can use existing Sub Blocks or create new ones.
