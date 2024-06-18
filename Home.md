@@ -1,68 +1,62 @@
 # CMS-KIT-Sanity
 
-CMS is the collection of ideas and their tech implementations to change how we develop modern marketing and eCommerce websites. What it includes:
+CMS-KIT is a comprehensive foundation for rapidly starting and quickly developing projects following the Headless CMS architecture. It provides everything you need to start developing marketing websites or eCommerce applications. The goal is to make Headless Technologies accessible to a wide range of tech and non-tech roles in the IT industry. Leveraging our extensive expertise and experience with Headless CMSs, CMS-KIT incorporates best practices and offers significant SEO and performance optimization, a superior editorial experience, and clear development guidelines. The project aims to deliver the power and functionality of traditional CMS systems within a modern Headless CMS stack. To achieve this, we include the following components to supercharge your development experience:
 
-- **Boilerplate**. Contains all necessary customizations and integrations for seamless interaction with Headless CMS.
-- **Auto Deployment**. Automatically set up accounts in Headless CMS and hosting on Vercel. Connect everything to each other, and to the repository on GitHub. Set environment variables, connect webhooks, and upload initial demo content.
-- **CMS Setup**. This contains the necessary plugins and settings for CMS. It generates a content model based on available components. It deeply integrates the Components Set with CMS for the best editorial experience.
-- **Components set**. Adds a starter components kit with everything you need for integration with CMS and further development of your project.
-- Project **Structure** and development **guidelines**. The project is aimed at long-term development and provides everything necessary for scaling and adding new features. It does not restrict developers in their intentions but gently encourages developers on how to develop and model new components quickly
+- **Boilerplate**: Customizations and integrations for seamless interaction with Headless CMS.
+- **Auto Deployment**: Automated setup of accounts, hosting on Vercel, and connection to GitHub.
+- **CMS Setup**: Necessary plugins, settings, and a content model generation based on available components.
+- **Components Set**: A bright and modern starter kit covering all major areas of UI for modern web apps. This incredibly useful kit is located right in your project, allowing for fast prototyping, modification, extension, and further development based on your personal brand and design solutions.
+- **Project Structure and Development Guidelines**: Everything necessary for scaling and adding new features, encouraging efficient development.
 
-## For who?
+## For Whom?
 
-- **Developers**. Can quickly start the project in minutes and go fast in component development.
-- **Content Editors**. Intuitive navigation and visual preview of what they're creating.
-- **Project managers**. Can test the system without developers (see one-click rollout).
-- **Teams**. Develop content and new features in parallel. Fast time to market.
+- **Developers**: Quickly start the project in minutes and expedite component development.
+- **Content Editors**: Intuitive navigation and visual preview of what they're creating.
+- **Project Managers**: Test the system without developers (see [Demo setup](demo-setup)).
+- **Teams**: Develop content and new features in parallel, ensuring a fast time to market.
 
-## What is inside?
+## What is Inside?
 
-This project is a first integration of CMS-KIT with a specific Headless CMS.
+This project is the first integration of CMS-KIT with a specific Headless CMS.
 
-- NextJS with app router. The best option for static and dynamic content rendering. Highly optimized for SEO and Performance.
-- Live preview, Visual Editing, and Template rendering.
-- Tailwind-styled Components Set based on [Flowbite blocks](https://flowbite.com/blocks/).
-- Auto rollout for Vercel and Sanity accounts.
-- Templates selector plugin for Sanity Studio.
-- Initial content example.
-- Typescript
+- **Next.js with App Router**: Optimal for static and dynamic content rendering. Highly optimized for SEO and performance.
+- **Live Preview, Visual Editing, and Template Rendering**.
+- **Tailwind-styled Components Set** based on [Flowbite blocks](https://flowbite.com/blocks/).
+- **Auto Rollout** for Vercel and Sanity accounts.
+- **Templates Selector Plugin** for Sanity Studio.
+- **Initial Content Example**.
+- **TypeScript**.
 
-## Quick start
+## Quick Start
 
-There three different ways to start and setup the project. We assume the following options:
+There are three different ways to start and set up the project:
 
-- For **non-tech** roles: [Demo setup](demo-setup) - approx 1 minute to get. This one is good for non-tech people or for those who just want to quickly get look and feel of CMS-KIT-Sanity. It provides a personal setup but under FocusReactive orgs. Nevertheless staring this way you can switch later to a full-featured system setup. See details in the [documentation](demo-setup).
-- For **developers**: [Auto rollout](./init_system.md) - approx 10 minutes to complete. The recommended way where you're using the `rollout` script to create and configure projects in semi-automatic mode, following CLI prompts and guides.
-- For **experienced developers**: [Manual setup](manual-setup) - approx 30 minutes to complete. Follow this guide if you prefer a full control and understanding of your system. Good for experienced engineers.
+- For **non-tech roles**: [Demo setup](demo-setup) - approximately 1 minute to get started. Ideal for non-tech people or those who just want a quick look and feel of CMS-KIT-Sanity. It provides a personal setup under FocusReactive orgs. Starting this way, you can switch later to a full-featured system setup. See details in the [documentation](demo-setup).
+- For **developers**: [Auto rollout](./init_system.md) - approximately 10 minutes to complete. The recommended way, using the `rollout` script to create and configure projects in a semi-automatic mode, following CLI prompts and guides.
+- For **experienced developers**: [Manual setup](manual-setup) - approximately 30 minutes to complete. Follow this guide if you prefer full control and understanding of your system. Good for experienced engineers.
 
 ## Documentation
 
 - [Components Set](component-sets)
 - [Content Block](content-blocks)
 
-## Related resources
+## Related Resources
 
 **GitHub Repositories**
 
-- https://github.com/focusreactive/cms-kit - CMS-KIT Core
-- https://github.com/focusreactive/cms-kit-sanity - CMS-KIT-Sanity starting template
+- [CMS-KIT Core](https://github.com/focusreactive/cms-kit)
+- [CMS-KIT-Sanity Starting Template](https://github.com/focusreactive/cms-kit-sanity)
 
 **NPM Packages**
 
 - [@focus-reactive/cms-kit](https://www.npmjs.com/package/@focus-reactive/cms-kit) CMS-KIT core package
 - [@focus-reactive/cms-kit-sanity](https://www.npmjs.com/package/@focus-reactive/cms-kit-sanity) CMS-KIT-Sanity helper package
 
-**Read**
+**Landing Page**
 
-https://focusreactive.com/cms-kit-focusreactive/
-[Blog post](https://focusreactive.com/cms-kit-sanity-intro/)
+- [CMS-KIT FocusReactive](https://focusreactive.com/cms-kit-focusreactive/)
 
 **Flowbite**
 
-https://flowbite.com/blocks/ - Flowbite blocks library
-https://flowbite.com/pro/ - Flowbite Pro license
-
-**Sanity**
-
-https://www.sanity.com/
-[documentation](https://www.sanity.io/docs)
+- [Flowbite Blocks Library](https://flowbite.com/blocks/)
+- [Flowbite Pro License](https://flowbite.com/pro/)
