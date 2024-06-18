@@ -39,6 +39,8 @@ There are three different ways to start and set up the project:
 - For **developers**: [Auto rollout](init_system) - approximately 10 minutes to complete. The recommended way, using the `rollout` script to create and configure projects in a semi-automatic mode, following CLI prompts and guides.
 - For **experienced developers**: [Manual setup](manual-setup) - approximately 30 minutes to complete. Follow this guide if you prefer full control and understanding of your system. Good for experienced engineers.
 
+![Initial Homepage](img/init_system_home_page.png)
+
 ## Guides
 
 - [Adding Content Blocks](add_cblock)
