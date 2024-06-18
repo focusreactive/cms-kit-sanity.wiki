@@ -8,7 +8,7 @@ CMS-KIT is a comprehensive foundation for rapidly starting and quickly developin
 - **Components Set**: A bright and modern starter kit covering all major areas of UI for modern web apps. This incredibly useful kit is located right in your project, allowing for fast prototyping, modification, extension, and further development based on your personal brand and design solutions.
 - **Project Structure and Development Guidelines**: Everything necessary for scaling and adding new features, encouraging efficient development.
 
-![alt text](img/home_pyramid-backbone.png)
+![CMS-KIT Foundation](img/home_pyramid-backbone.png)
 
 ## For Whom?
 
@@ -20,6 +20,8 @@ CMS-KIT is a comprehensive foundation for rapidly starting and quickly developin
 ## What is Inside?
 
 This project is the first integration of CMS-KIT with a specific Headless CMS.
+
+![CMS-KIT Parts](img/home_CMS-KIT-schema.png)
 
 - **Next.js with App Router**: Optimal for static and dynamic content rendering. Highly optimized for SEO and performance.
 - **Live Preview, Visual Editing, and Template Rendering**.
