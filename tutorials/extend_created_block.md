@@ -10,10 +10,11 @@ We will learn about Content Blocks development and add some improvements to our 
 - Images
 - Resolve referred values
 - Clean content from steganography additions
+- Extending Content Blocks with Sub Blocks
 
 ### Estimated Time to Complete
 
-Approximately 40 minutes
+Approximately 50 minutes
 
 ### Prerequisites
 
@@ -327,17 +328,33 @@ Here we use `vercelStegaSplit`, which is a convenient tool for working with such
 
 ![Colored Badges](img/extend_block_colored_badges.png)
 
-## Summary
+### 4. Extending with Sub Blocks
 
-In this tutorial, we have extended our Content Block to support formatted text, added image support, resolved referred values, and cleaned content from steganography additions. This setup will allow for a more flexible and dynamic content management experience.
+Let's imagine we were asked to add more elements to our description area and make more expressive. We have some elements in our Sub Blocks folder and we have chosen to use a Badge Sub Block for that.
 
-## Bonus: Add sub components
+![alt text](img/extend_block_badge_example.png)
+
+Sub Blocks are good reusable modules as they packed with everything we need to include them into our Component Block:
+
+- React Component
+- Sanity Schema
+- Content Templates
+
+All this parts already registered in our project, so we can simply start extending our Content Block with them.
 
 1. Add a new field to the main component schema:
 
 ```ts
+// sa-schema.ts
+import { badges } from '../../SubBlocks/Badges/sa-schema';
+
+// ...
+
+export const newBlock = defineBlockType(({ df }) => ({
+
+// newBlock fields...
 df({
-   name: 'subcomponents',
+   name: 'subComponents',
    type: 'array',
    of: [{ type: badges.name }],
    title: 'Additional components',
@@ -345,11 +362,11 @@ df({
 
 ```
 
-This will allow us to use badges component on our Content Block. Enable "templates selector" button by adding `TemplateSelector` component on this field
+This adds an array field where we can put sub blocks, only `badges` type for now. But we can extend it later. This will allow us to use badges component on our Content Block. Until now it's just a regular Sanity array field, but we want to select badges visually from precreated templates. Enable "templates selector" button by adding `TemplateSelector` component on this field
 
 ```ts
 df({
-   name: 'subcomponents',
+   name: 'subComponents',
    type: 'array',
    of: [{ type: badges.name }],
    title: 'Additional components',
@@ -361,9 +378,13 @@ df({
 
 now you can see templates selector button and use it to browse through available badges templates.
 
+![alt text](img/extend_block_template_enable.png)
+
+Add an existing badge from a panel to your 'Additional components' field.
+
 2. Render badges in our component
 
-now we getting new field `subcomponents` in our component. let's use `renderSanityComponent` helper to render them:
+now we the field `subComponents` value is passing to our component as a prop. How can we render it? Let's use `renderSanityComponent` for that. It can render any registered Content Block or Sub Block by their type and field values. Insert it into the Components code where you want to render your additional list of components.
 
 ```ts
 import { renderSanityComponent } from '@focus-reactive/cms-kit-sanity/sanity-next';
@@ -374,7 +395,7 @@ const NewBlock: React.FC<PortfolioBlockProps> = ({
   title,
   description,
   cards,
-  subcomponents,
+  subComponents,
 }) => {
   return (
     <section className="bg-white dark:bg-gray-900 antialiased">
@@ -388,7 +409,8 @@ const NewBlock: React.FC<PortfolioBlockProps> = ({
             components={richTextComponents}
           />
         </div>
-        <div>{subcomponents.map(renderSanityComponent({}))}</div>
+        // Use it here to render all blocks coming inside `subComponents` array
+        <div>{subComponents.map(renderSanityComponent({}))}</div>
         <div className="grid grid-cols-1 mt-12 text-center sm:mt-16 gap-x-20 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((card) => (
             <SimpleCardCMS key={getCmsKey(card)} {...card} />
@@ -400,4 +422,77 @@ const NewBlock: React.FC<PortfolioBlockProps> = ({
 };
 ```
 
-This way we just added Sub Block to our Content Block. Sub Blocks are convenient way of sharing reusable functionality through the project. We can use existing Sub Blocks or create new ones.
+This way we just added one Sub Block to our Content Block. Sub Blocks are convenient way of sharing reusable functionality through the project. We can use existing Sub Blocks or create new ones.
+We might want to add more Sub Block types to be available to insert into our Content Block. For that we just need to specify their types in our schema field:
+
+```ts
+export const newBlock = defineBlockType(({ df }) => ({
+  name: 'newBlock',
+  type: 'object',
+  title: 'New Block',
+  fields: [
+    df({
+      name: 'title',
+      type: 'string',
+      title: 'Title',
+    }),
+    df({
+      name: 'description',
+      type: customRichText.name,
+      title: 'Description',
+    }),
+    df({
+      name: 'subComponents',
+      type: 'array',
+      of: [
+        // List here types of Sub Blocks you'd like to use
+        { type: badges.name },
+        { type: buttons.name },
+        { type: logoCloudGrid.name },
+      ],
+      title: 'Additional components',
+      components: {
+        field: TemplateSelector,
+      },
+    }),
+    df({
+      name: 'cards',
+      type: 'array',
+      of: [{ type: simpleCard.name }],
+      title: 'Cards',
+    }),
+  ],
+  components: { preview: BlockPreview },
+  preview: {
+    select: {
+      customTitle: 'customTitle',
+      components: 'components',
+      blockOptions: 'blockOptions',
+    },
+    // @ts-ignore
+    prepare({ components, blockOptions, customTitle }) {
+      return {
+        title: customTitle || 'Page block',
+        customTitle,
+        components,
+        blockOptions,
+      };
+    },
+  },
+}));
+```
+
+After that they will be available for selecting via Templates Selector panel
+
+![alt text](img/extend_block_subblocks_in_list.png)
+
+As you insert templates of these blocks into your component, they will be rendered automatically by `renderSanityComponent`. You don't need to add any changes to your React component.
+
+![alt text](extend_block_page_with_subblocks.png)
+
+Sub Blocks is a powerful means of creating reusable code chunks in your project. They enable visual components selection for Content Creators, clear development flow for project developers and scalable project architercture. See the Sub Blocks cheatsheet to quickly find required funtionality.
+
+
+## Summary
+
+In this tutorial, we have extended our Content Block to support formatted text, added image support, resolved referred values, and cleaned content from steganography additions. This setup will allow for a more flexible and dynamic content management experience.
