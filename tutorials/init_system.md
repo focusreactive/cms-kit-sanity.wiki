@@ -31,7 +31,7 @@ All services offer free plans sufficient for the initial setup.
 On your local machine:
 
 - **Node.js**: Version 20.0 or higher is required. Version 20 is recommended (any minor version).
-- **PNPM**: Version 9 of [PNPM](https://pnpm.io/) is required. Check it with `pnpm i`.
+- **PNPM**: Version 9 of [PNPM](https://pnpm.io/) is required. Check it with `pnpm -v`.
 
 ### Checklist Before Starting Setup
 

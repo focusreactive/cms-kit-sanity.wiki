@@ -26,7 +26,7 @@ Approximately 30 minutes
 On your local machine:
 
 - **Node.js**: Version 20.0 or higher is required. Version 20 is recommended (any minor version).
-- **PNPM**: Version 9 of [PNPM](https://pnpm.io/) is required. Check it with `pnpm i`.
+- **PNPM**: Version 9 of [PNPM](https://pnpm.io/) is required. Check it with `pnpm -v`.
 
 Note: We will create accounts and set up projects on Vercel, Sanity, and GitHub. You can use your existing accounts for this. All the services provide free plans, which are sufficient for our initial setup. You don't need to switch to paid accounts/plans until required by your project's growth.
 
