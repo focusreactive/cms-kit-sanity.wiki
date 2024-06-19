@@ -253,9 +253,7 @@ Note how we use `asset->` syntax to resolve referred objects and specify the fie
     "_type": "reference"
   },
   "imageAsset": {
-    "src": "https://cdn.sanity
-
-.io/images/2920fhf7/production/9c864badcd97622d5a9135e3adf80c47756003e2-364x364.png",
+    "src": "https://cdn.sanity.io/images/2920fhf7/production/9c864badcd97622d5a9135e3adf80c47756003e2-364x364.png",
     "width": 364,
     "height": 364,
     "alt": "Logo"
